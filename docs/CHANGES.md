@@ -2293,3 +2293,14 @@ own domain. [Claude Verification Portal](https://portal.anthropic.com/verify) ·
 The two builds share 19 new domain matchers, bringing the totals to 57
 rulesets, 58 segments including FINAL, and 10,232 rules including FINAL.
 The full build has 45 policy groups and the lite build has 10.
+
+## ER-094 — Return the upstream IP for cn.ntp.org.cn
+
+**Date:** 2026-12-02
+
+The Mihomo DNS base shared by standard and lite selfhost conversions adds the
+exact hostname `cn.ntp.org.cn` to `dns.fake-ip-filter` so its A queries return
+the upstream IP. [Mihomo DNS docs](https://wiki.metacubex.one/config/dns/#fake-ip-filter)
+
+A local Mihomo check with a stub DNS upstream verified the exception. The
+sampled subdomain and sibling domain both returned Fake-IP addresses.
