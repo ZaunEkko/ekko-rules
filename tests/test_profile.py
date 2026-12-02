@@ -3414,6 +3414,27 @@ class LiteProductTests(unittest.TestCase):
                     },
                 )
 
+    def test_petit_planet_download_host_stays_direct_in_both_products(self) -> None:
+        host = "autopatchcn.hygxbgd.com"
+        for product in PRODUCTS:
+            with self.subTest(product=product, domain=host):
+                verdict = first_match(self.sources, product=product, domain=host)
+                self.assertEqual(
+                    verdict,
+                    {
+                        "slug": "game-download",
+                        "target": "🎮 游戏下载",
+                        "rule": f"DOMAIN,{host}",
+                    },
+                )
+                self.assertEqual(self.effective_action(verdict["target"]), "DIRECT")
+            for domain in ("hygxbgd.com", f"other.{host}"):
+                with self.subTest(product=product, domain=domain):
+                    self.assertEqual(
+                        first_match(self.sources, product=product, domain=domain),
+                        {"slug": "final", "target": "🐟 漏网之鱼", "rule": "MATCH"},
+                    )
+
     def test_claude_service_suffixes_follow_the_main_site_in_both_products(self) -> None:
         suffixes = (
             "claudemcpcontent.com",

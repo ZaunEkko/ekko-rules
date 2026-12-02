@@ -2304,3 +2304,16 @@ the upstream IP. [Mihomo DNS docs](https://wiki.metacubex.one/config/dns/#fake-i
 
 A local Mihomo check with a stub DNS upstream verified the exception. The
 sampled subdomain and sibling domain both returned Fake-IP addresses.
+
+## ER-095 — Route Petit Planet downloads
+
+**Date:** 2026-12-03
+
+The owner's connection trace showed `autopatchcn.hygxbgd.com` reaching
+`MATCH` during a mainland Petit Planet (《星布谷地》) download. Public DNS
+returned a CNAME to `autopatchcn.hygxbgd.com.eo.dnse0.com`.
+[Official game site](https://planet.mihoyo.com/) · [DNS response](https://dns.google/resolve?name=autopatchcn.hygxbgd.com&type=A)
+
+The exact `DOMAIN,autopatchcn.hygxbgd.com` rule selects `🎮 游戏下载`
+in both builds. The group defaults to `DIRECT`. The corpus now contains
+10,232 file rules and 10,233 including FINAL.
