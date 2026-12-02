@@ -33,7 +33,7 @@
     "Providers/Ruleset/discord.yaml": "82fabe2714808ad17a0d2cbe5e40ded120fda0b75b747e72b6a6c59b3e3ebf6d",
     "Providers/Ruleset/disney-plus.yaml": "14f8f7b761dd8e9fbd70544cbdc2df0aae52db8ec7734701186686930523c2c7",
     "Providers/Ruleset/finance.yaml": "0bb76000f82d8be593ee50a0010eef09225c5071cb91f24248c5c69d484b538c",
-    "Providers/Ruleset/game-download.yaml": "0dfbb28a0941e8a892903b784cfdad8521fadb70164bd18fbd199434713aa92e",
+    "Providers/Ruleset/game-download.yaml": "2a7ad3a9c3c48d520c6106beecbbb6eef728b6c6afc54f30c81d8de8fbb9c967",
     "Providers/Ruleset/game-platform-late-recovery.yaml": "f65ca985fbfbd65c912a418042e6994817a7a6d4aa12f1ac27398ab351cd8c9d",
     "Providers/Ruleset/game-platform.yaml": "c32014aa3bc5a71f9983013325478c8dac4a55b32c6d17402d42dc99002c7d5e",
     "Providers/Ruleset/global-media.yaml": "25b983455e6154a286afd101cf6d09e6347f7092e420cc9ab51ec9c7002e5d1d",
@@ -106,7 +106,7 @@
     "Ruleset/discord.list": "a6f6c824c444e8e403a91c17221ba21a7c9b2d122134603d06bc74c02cb47824",
     "Ruleset/disney-plus.list": "957ad50d5b112821e5ffbe6c7ec14aa915434fd739ab911011241be65a5778dc",
     "Ruleset/finance.list": "8a25badefc1a4dd687e2686ca52f2b01a59ceb5526ade7ae241f5f1b84310d55",
-    "Ruleset/game-download.list": "01ca4f7b5f5aad8cd36a86b419c60a27f5081ba4e154ddca4d73dd8a10e3f707",
+    "Ruleset/game-download.list": "0cd2f95d2eb4869a10672ddbb46b1a4e1c3130e4d94dc5dd5da2b6631f157d4c",
     "Ruleset/game-platform-late-recovery.list": "bcf2483b26707bce7668b3a44c0c20d99bf6d120032c2d3c86da6d8eb721e996",
     "Ruleset/game-platform.list": "ff7d22c9433668745d5dc62c43296f57a17e56d25945f4964a86fad3e7e0a3f8",
     "Ruleset/global-media.list": "c7fd957197cc25a26dc66fb2887d78ed2a07ccc65600b39043206636c2061456",
@@ -151,7 +151,7 @@
     "Ruleset/whatsapp.list": "64d4e26a55c074662d27c2871c6243dde22a4657b68faf3dc8059b510b9735b1",
     "Ruleset/xai.list": "82b8ec35bac749f1cdf2b449645ba4eff36fe5c7a878c5e3986168ab2d504781",
     "Ruleset/youtube.list": "42dfec36b1d6102836e5601cfb535eb5e2ba9d051ce51cc23e7973046a50f2be",
-    "analysis.json": "fff476af9906485c75363466ee7017cc4cdddbd0ce68d714fb816cb7e1a1e12e",
+    "analysis.json": "19a996430f8591be07d387bd071afcc04200c22dca361742919edbc3569455b7",
     "config/ekko-rules-lite.ini": "202d37ce934fc3a6a9d2b55aa871db2bbda784836950d20eba9621b7113eba43",
     "config/ekko-rules.ini": "4c918842abff5b6b312ba2e202e960df8c6cb96491ccc520ad66cae53f2e733c"
   }
