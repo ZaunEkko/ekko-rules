@@ -1,5 +1,5 @@
 schema_version: 1
-reviewed_on: 2026-11-27
+reviewed_on: 2026-12-03
 purpose: Non-generating review queue for historical, uncertain, legacy, brand-defense, personal/community, or relocation evidence. Entries never change generated routing by themselves; phase_2_candidate records are historical labels, not current products.
 allowed_statuses:
 - observe
@@ -10,6 +10,19 @@ allowed_statuses:
 - candidate-move
 - accepted
 items:
+- id: petit-planet-mainland-download
+  status: accepted
+  scope: game-download
+  summary: Petit Planet's observed mainland download host uses the default-DIRECT game download policy.
+  evidence:
+  - docs/CHANGES.md#er-095--route-petit-planet-downloads
+  - sources/rules/game-download.list
+  first_observed: '2026-12-03'
+  last_verified: '2026-12-03'
+  phase_2_candidate: none
+  recommended_action: keep
+  current_product: standard
+  resolution: ER-095 adds the exact download host autopatchcn.hygxbgd.com after the owner's connection trace showed it reaching MATCH during a game download. Both builds route this host to the existing game download selector with DIRECT first.
 - id: identity-and-eligibility-verification
   status: accepted
   scope: identity-verification
