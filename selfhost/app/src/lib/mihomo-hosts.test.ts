@@ -20,6 +20,60 @@ rules:
   - MATCH,Select
 `;
 
+const androidUserAgent = "ClashMetaForAndroid/2.11.15.Meta";
+const port53 = complete.replace("127.0.0.1:1053", "127.0.0.1:53");
+
+test("moves the Android DNS listener and generated resolver together for used aliases", () => {
+  const body = port53.replace("  proxy-server-nameserver-policy:\n    other.example: [9.9.9.9]\n", "");
+  const sources = ["hosts: {entry.example: relay.example}\n"];
+  const android = parse(preserveMihomoHosts(body, sources, androidUserAgent));
+  assert.equal(android.dns.listen, "127.0.0.1:7874");
+  assert.deepEqual(android.dns["proxy-server-nameserver"], ["udp://127.0.0.1:7874"]);
+
+  const standard = preserveMihomoHosts(body, sources);
+  assert.equal(parse(standard).dns.listen, "127.0.0.1:53");
+  for (const agent of ["clash.meta", "clash-verge/v2.5.10", "other ClashMetaForAndroid/2.11.15.Meta"]) {
+    assert.equal(preserveMihomoHosts(body, sources, agent), standard);
+  }
+});
+
+test("leaves Android DNS alone for missing or unused aliases and configured high ports", () => {
+  assert.equal(preserveMihomoHosts(port53, ["proxies: []\n"], androidUserAgent), port53);
+  const unused = ["hosts: {entry.example: 192.0.2.1, other.example: relay.example}\n"];
+  assert.equal(preserveMihomoHosts(port53, unused, androidUserAgent), preserveMihomoHosts(port53, unused));
+  const alias = ["hosts: {entry.example: relay.example}\n"];
+  assert.equal(preserveMihomoHosts(complete, alias, androidUserAgent), preserveMihomoHosts(complete, alias));
+});
+
+test("uses Mihomo wildcard precedence for Android node aliases", () => {
+  for (const pattern of ["*.example", ".example", "+.entry.example"]) {
+    const sources = [`hosts: {'${pattern}': relay.example}\n`];
+    const config = parse(preserveMihomoHosts(port53, sources, androidUserAgent));
+    assert.equal(config.dns.listen, "127.0.0.1:7874");
+    assert.deepEqual(config.dns["proxy-server-nameserver-policy"][pattern], ["udp://127.0.0.1:7874"]);
+  }
+
+  const exactIp = ["hosts: {'*.example': relay.example, entry.example: 192.0.2.1}\n"];
+  assert.equal(parse(preserveMihomoHosts(port53, exactIp, androidUserAgent)).dns.listen, "127.0.0.1:53");
+});
+
+test("moves only DNS references to the relocated listener in an Android mixed subscription", () => {
+  const body = port53
+    .replace("127.0.0.1:53", "0.0.0.0:53")
+    .replace("nameserver: [223.5.5.5]", "nameserver: ['127.0.0.1', 'https://127.0.0.1:53/dns-query']")
+    .replace("other.example: [9.9.9.9]", "other.example: 'tcp://localhost:53#DIRECT'\n    ipv6.example: 'udp://[::1]:53'")
+    .replace("proxy-groups:", "  - {name: other, type: ss, server: other.example, port: 443, password: example}\nproxy-groups:");
+  const config = parse(preserveMihomoHosts(body, ["hosts: {entry.example: relay.example}\n"], androidUserAgent));
+  assert.equal(config.dns.listen, "0.0.0.0:7874");
+  assert.deepEqual(config.dns.nameserver, ["udp://127.0.0.1:7874", "https://127.0.0.1:53/dns-query"]);
+  assert.deepEqual(config.dns["proxy-server-nameserver"], ["119.29.29.29"]);
+  assert.deepEqual(config.dns["proxy-server-nameserver-policy"], {
+    "entry.example": ["udp://127.0.0.1:7874"],
+    "other.example": "tcp://localhost:7874#DIRECT",
+    "ipv6.example": "udp://[::1]:53",
+  });
+});
+
 test("leaves subscriptions without hosts byte-for-byte unchanged", () => {
   for (const source of ["ss://example", "c3M6Ly9leGFtcGxl", "proxies: []\n", "hosts: {}\n", "hosts: null\n"]) {
     assert.equal(preserveMihomoHosts(complete, [source]), complete);

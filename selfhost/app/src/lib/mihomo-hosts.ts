@@ -3,6 +3,10 @@ import { isMap, isNode, isScalar, parseDocument, stringify } from "yaml";
 
 type HostValue = string | string[];
 type YamlDocument = ReturnType<typeof parseDocument>;
+type HostMatch = { alias?: boolean; children: Map<string, HostMatch> };
+
+const ANDROID_DNS_PORT = "7874";
+const CLASH_META_FOR_ANDROID = /^ClashMetaForAndroid\//i;
 
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)
@@ -61,19 +65,101 @@ function replaceFields(
   return appended ? body.replace(/\s*$/, "\n") + appended : body;
 }
 
-function localNameserver(dns: Record<string, unknown>): string {
+function usesHostAlias(servers: unknown[], mappings: Record<string, HostValue>): boolean {
+  const root: HostMatch = { children: new Map() };
+
+  function insert(labels: string[], alias: boolean): void {
+    let node = root;
+    for (let index = labels.length - 1; index >= 0; index -= 1) {
+      const label = labels[index];
+      let child = node.children.get(label);
+      if (!child) {
+        child = { children: new Map() };
+        node.children.set(label, child);
+      }
+      node = child;
+    }
+    node.alias = alias;
+  }
+
+  // Mihomo's +. pattern covers the root and every subdomain.
+  for (const [domain, value] of Object.entries(mappings)) {
+    const labels = domain.toLowerCase().split(".");
+    const alias = typeof value === "string" && value.length > 0 && !isIP(value);
+    if (labels[0] === "+" && labels.length > 1) {
+      insert(labels.slice(1), alias);
+      labels[0] = "";
+    }
+    insert(labels, alias);
+  }
+
+  // Exact labels take precedence over single-label and suffix wildcards.
+  function search(node: HostMatch | undefined, labels: string[], index: number): boolean | undefined {
+    if (!node || index < 0) return node?.alias;
+    return search(node.children.get(labels[index]), labels, index - 1)
+      ?? search(node.children.get("*"), labels, index - 1)
+      ?? node.children.get("")?.alias;
+  }
+
+  return servers.some(server => {
+    if (typeof server !== "string" || !server || isIP(server)) return false;
+    const labels = server.toLowerCase().split(".");
+    return search(root, labels, labels.length - 1) === true;
+  });
+}
+
+function localNameserver(dns: Record<string, unknown>, movePort53: boolean): string {
   const listen = typeof dns.listen === "string" ? dns.listen : "127.0.0.1:53";
   try {
     const url = new URL(`udp://${listen}`);
     if (!url.port || url.pathname || url.search || url.hash || url.username || url.password) {
       throw new Error("invalid listener");
     }
+    dns.listen = listen;
+    if (movePort53 && url.port === "53") {
+      moveLocalResolverReferences(dns, url);
+      url.port = ANDROID_DNS_PORT;
+      dns.listen = url.host;
+    }
     if (url.hostname === "0.0.0.0") url.hostname = "127.0.0.1";
     if (url.hostname === "[::]") url.hostname = "[::1]";
-    dns.listen = listen;
     return url.toString();
   } catch {
     throw new Error("Cannot preserve subscription hosts: invalid DNS listener.");
+  }
+}
+
+function moveLocalResolverReferences(dns: Record<string, unknown>, listener: URL): void {
+  const loopbackFamilies = [
+    ["127.0.0.1", "0.0.0.0", "localhost"],
+    ["[::1]", "[::]", "localhost"],
+  ];
+
+  function moveResolver(value: unknown): unknown {
+    if (typeof value !== "string") return value;
+    try {
+      const endpoint = new URL(value.includes("://") ? value : `udp://${value}`);
+      const sameHost = endpoint.hostname === listener.hostname ||
+        loopbackFamilies.some(hosts => hosts.includes(endpoint.hostname) && hosts.includes(listener.hostname));
+      if (!sameHost || (endpoint.protocol !== "udp:" && endpoint.protocol !== "tcp:") ||
+          (endpoint.port || "53") !== listener.port) return value;
+
+      endpoint.port = ANDROID_DNS_PORT;
+      return endpoint.toString();
+    } catch {
+      return value;
+    }
+  }
+
+  const move = (value: unknown) => Array.isArray(value) ? value.map(moveResolver) : moveResolver(value);
+  for (const key of ["default-nameserver", "nameserver", "fallback", "direct-nameserver", "proxy-server-nameserver"]) {
+    if (key in dns) dns[key] = move(dns[key]);
+  }
+  for (const key of ["nameserver-policy", "proxy-server-nameserver-policy"]) {
+    const policies = Object.entries(record(dns[key]));
+    if (policies.length) {
+      dns[key] = Object.fromEntries(policies.map(([domain, resolvers]) => [domain, move(resolvers)]));
+    }
   }
 }
 
@@ -164,7 +250,11 @@ function protectAliasBootstrap(
  * while its DNS server follows CNAME-valued hosts. Scope that detour to the
  * aliased domains, keeping every other node's resolver and the template's rules.
  */
-export function preserveMihomoHosts(body: string, sources: readonly string[]): string {
+export function preserveMihomoHosts(
+  body: string,
+  sources: readonly string[],
+  clientUserAgent?: string | null,
+): string {
   const sourceHosts = Object.create(null) as Record<string, HostValue>;
   // The main subscription takes precedence over its providers.
   for (const source of [...sources].reverse()) {
@@ -182,7 +272,12 @@ export function preserveMihomoHosts(body: string, sources: readonly string[]): s
   const values: Record<string, unknown> = { hosts: merged };
   if (aliases.length) {
     const dns = { ...record(field(parsed, "dns")) };
-    const nameserver = localNameserver(dns);
+    const nodes = field(parsed, "proxies");
+    const servers = Array.isArray(nodes) ? nodes.map(node => record(node).server) : [];
+    // Clash Meta for Android cannot bind port 53 in its app sandbox.
+    const movePort53 = CLASH_META_FOR_ANDROID.test(clientUserAgent ?? "") &&
+      usesHostAlias(servers, merged);
+    const nameserver = localNameserver(dns, movePort53);
     dns.enable = true;
     dns["use-hosts"] = true;
     if (!Array.isArray(dns.nameserver) || !dns.nameserver.length) dns.nameserver = ["system"];
@@ -190,11 +285,9 @@ export function preserveMihomoHosts(body: string, sources: readonly string[]): s
       dns["proxy-server-nameserver"] = ["system"];
     }
     const existingPolicy = record(dns["proxy-server-nameserver-policy"]);
-    const nodes = field(parsed, "proxies");
     const aliasDomains = new Set(aliases.map(([domain]) => domain.toLowerCase()));
     // A homogeneous subscription needs only one resolver entry. Mixed inputs
     // retain per-domain policies so unrelated nodes keep their own DNS path.
-    const servers = Array.isArray(nodes) ? nodes.map(node => record(node).server) : [];
     const allAliased = servers.length > 0 && servers.every(server =>
       typeof server === "string" && (isIP(server) || aliasDomains.has(server.toLowerCase())),
     ) && servers.some(server => typeof server === "string" && aliasDomains.has(server.toLowerCase()));
