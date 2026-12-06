@@ -1324,6 +1324,7 @@ export async function convertSubscription(
       body = preserveMihomoHosts(
         body,
         sources.flatMap(({ response }, index) => [response.body, ...providerBodies[index]]),
+        options.sourceUserAgent,
       );
     }
     body = applyTargetOutputOptions(body, request.target, convertOptions);

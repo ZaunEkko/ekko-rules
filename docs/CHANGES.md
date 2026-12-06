@@ -2317,3 +2317,16 @@ returned a CNAME to `autopatchcn.hygxbgd.com.eo.dnse0.com`.
 The exact `DOMAIN,autopatchcn.hygxbgd.com` rule selects `🎮 游戏下载`
 in both builds. The group defaults to `DIRECT`. The corpus now contains
 10,232 file rules and 10,233 including FINAL.
+
+## ER-096 — Use an unprivileged DNS port for Android node aliases
+
+**Date:** 2026-12-06
+
+Complete Mihomo conversions requested by Clash Meta for Android use port
+`7874` for the generated DNS listener when a proxy matches a `hosts` domain
+alias and the listener would bind to port `53`. The gateway writes the same
+port into generated and existing DNS references to that listener. Profiles
+with a custom high port keep their configured listener.
+
+The regression tests cover the Android request header, default desktop
+output, unused aliases, host wildcard precedence, and mixed subscriptions.
