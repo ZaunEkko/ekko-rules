@@ -2330,3 +2330,31 @@ with a custom high port keep their configured listener.
 
 The regression tests cover the Android request header, default desktop
 output, unused aliases, host wildcard precedence, and mixed subscriptions.
+
+## ER-097 — Route mainland service and download hosts
+
+**Date:** 2026-12-13
+
+[Issue #181](https://github.com/ZaunEkko/ekko-rules/issues/181) reported
+domestic downloads and media reaching the catch-all policy. With a hostname
+and no resolved destination IP, all nine additions previously reached MATCH.
+Both builds now use existing DIRECT-first groups for these requests.
+
+The [per-rule evidence](evidence/mainland-service-hosts-2026-12-13.json)
+records public sources, DNS observations and the scope of each match.
+
+- Mainland websites cover the suffixes `baidupcs.com`, `123pan.com` and
+  `pddpic.com`, plus the exact hosts `www.kurogame.com`, `mc.kurogame.com`,
+  `pns.kurogame.com` and `update.dbankcdn.com`.
+- Zhihu video under `vzuu.com` goes to mainland media in the full build and
+  mainland websites in lite.
+- Only `zspms-txcdn-media.kurogame.com` joins game downloads.
+
+The [international game site](https://wutheringwaves.kurogames.com/en/main/)
+references `wutheringwaves.kurogame.com`. Huawei also uses regional hosts such
+as `appdl-drru.dbankcdn.com`. Neither parent suffix is added. The existing
+TikTok policy for `ibytedtos.com` stays in place pending specific mainland
+host evidence. No rule changes cover `szbdyd.com`, `zjcdn.com`, `cdntips.net`
+or `123957.com`. DNS, GEOIP, group defaults and Microsoft routing are unchanged.
+
+The corpus now contains 10,241 file rules and 10,242 including FINAL.
