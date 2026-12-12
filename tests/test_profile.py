@@ -37,6 +37,7 @@ LANZOU_RUNTIME_OBSERVATION = EVIDENCE / "lanzou-runtime-observation-2026-09-23.j
 CN_SUFFIX_REVIEW = EVIDENCE / "cn-suffix-fallback-2026-10-16.json"
 ONLINEER_REVIEW = EVIDENCE / "onlineer-mainland-service-2026-11-04.json"
 MANJUU_REVIEW = EVIDENCE / "manjuu-mainland-game-service-2026-11-26.json"
+MAINLAND_SERVICE_HOSTS = EVIDENCE / "mainland-service-hosts-2026-12-13.json"
 ADS_TXT_EVIDENCE = EVIDENCE / "ads-txt-2026-09-19.json"
 GENERATED = ROOT / "generated" / "reversed-profile"
 PHASE_3_BEFORE = ROOT / "tests" / "fixtures" / "phase-3-before.json"
@@ -3108,6 +3109,14 @@ class MainlandEvidenceContractTests(unittest.TestCase):
             json.loads(review.read_text(encoding="utf-8"))["root"]
             for review in (ONLINEER_REVIEW, MANJUU_REVIEW)
         )
+        # An exact host review must never authorize a suffix or another policy.
+        reviewed_rules = set()
+        for record in json.loads(MAINLAND_SERVICE_HOSTS.read_text(encoding="utf-8"))["records"]:
+            slug, rule = record["slug"], record["rule"]
+            self.assertTrue(record["sources"])
+            self.assertTrue(record["observation"])
+            self.assertIn(rule, self.sources.rules[slug])
+            reviewed_rules.add((slug, rule))
         # The approved .cn policy is not a claim of measured mainland hosting.
         fallback = suffix_review["fallback"]
         self.assertEqual(fallback["slug"], "china-direct-curated")
@@ -3119,6 +3128,7 @@ class MainlandEvidenceContractTests(unittest.TestCase):
             for slug in ("china-web", "china-direct-curated")
             for entry in self.sources.rules[slug]
             if (slug, entry) != (fallback["slug"], fallback["rule"])
+            if (slug, entry) not in reviewed_rules
             if parse_rule(entry, context="mainland evidence")[1].lower() not in evidenced
         ]
         self.assertEqual(unmapped, [], "mainland rules with no committed evidence")
@@ -3413,6 +3423,66 @@ class LiteProductTests(unittest.TestCase):
                         "rule": "DOMAIN-SUFFIX,cn",
                     },
                 )
+
+    def test_mainland_file_media_and_game_hosts_in_both_products(self) -> None:
+        for product in PRODUCTS:
+            web = "🌏 国内网站"
+            media = "🌏 国内流媒体" if product == "core" else web
+            for suffix, host, slug, target in (
+                ("baidupcs.com", "issuecdn.baidupcs.com", "china-web", web),
+                ("123pan.com", "statics.123pan.com", "china-web", web),
+                ("pddpic.com", "img.pddpic.com", "china-web", web),
+                ("vzuu.com", "vdn3.vzuu.com", "china-media", media),
+            ):
+                for domain in (suffix, host):
+                    with self.subTest(product=product, domain=domain):
+                        verdict = first_match(self.sources, product=product, domain=domain)
+                        self.assertEqual(
+                            verdict,
+                            {"slug": slug, "target": target, "rule": f"DOMAIN-SUFFIX,{suffix}"},
+                        )
+                        self.assertEqual(self.effective_action(verdict["target"]), "DIRECT")
+
+            for host, slug, target in (
+                ("mc.kurogame.com", "china-web", web),
+                ("pns.kurogame.com", "china-web", web),
+                ("www.kurogame.com", "china-web", web),
+                ("update.dbankcdn.com", "china-web", web),
+                ("zspms-txcdn-media.kurogame.com", "game-download", "🎮 游戏下载"),
+            ):
+                with self.subTest(product=product, domain=host):
+                    verdict = first_match(self.sources, product=product, domain=host)
+                    self.assertEqual(
+                        verdict,
+                        {"slug": slug, "target": target, "rule": f"DOMAIN,{host}"},
+                    )
+                    self.assertEqual(self.effective_action(verdict["target"]), "DIRECT")
+                    self.assertEqual(
+                        first_match(self.sources, product=product, domain=f"other.{host}")["slug"],
+                        "final",
+                    )
+
+    def test_mainland_additions_preserve_international_and_shared_hosts(self) -> None:
+        for product in PRODUCTS:
+            for domain, slug in {
+                "baidupcs.com.example": "final",
+                "not123pan.com": "final",
+                "notpddpic.com": "final",
+                "vzuu.com.example": "final",
+                "wutheringwaves.kurogame.com": "final",
+                "appdl-drru.dbankcdn.com": "final",
+                "statics.123957.com": "final",
+                "v5-dy-o.zjcdn.com": "final",
+                "v1d.szbdyd.com": "final",
+                "dlied1.cdntips.net": "final",
+                "sf19-draftcdn-sg.ibytedtos.com": "tiktok",
+                "download.windowsupdate.com": "microsoft",
+                "s1.hdslb.com": "bilibili-hmt",
+            }.items():
+                with self.subTest(product=product, domain=domain):
+                    self.assertEqual(
+                        first_match(self.sources, product=product, domain=domain)["slug"], slug
+                    )
 
     def test_petit_planet_download_host_stays_direct_in_both_products(self) -> None:
         host = "autopatchcn.hygxbgd.com"

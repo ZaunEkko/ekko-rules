@@ -1,5 +1,5 @@
 schema_version: 1
-reviewed_on: 2026-12-03
+reviewed_on: 2026-12-13
 purpose: Non-generating review queue for historical, uncertain, legacy, brand-defense, personal/community, or relocation evidence. Entries never change generated routing by themselves; phase_2_candidate records are historical labels, not current products.
 allowed_statuses:
 - observe
@@ -10,6 +10,23 @@ allowed_statuses:
 - candidate-move
 - accepted
 items:
+- id: mainland-service-downloads-181
+  status: accepted
+  scope: china-web, china-media, game-download
+  summary: Four service suffixes and five exact hosts use existing DIRECT-first policies.
+  evidence:
+  - https://github.com/ZaunEkko/ekko-rules/issues/181
+  - docs/evidence/mainland-service-hosts-2026-12-13.json
+  - docs/CHANGES.md#er-097--route-mainland-service-and-download-hosts
+  - sources/rules/china-web.list
+  - sources/rules/china-media.list
+  - sources/rules/game-download.list
+  first_observed: '2026-12-11'
+  last_verified: '2026-12-13'
+  phase_2_candidate: none
+  recommended_action: keep
+  current_product: standard
+  resolution: ER-097 covers Baidu file delivery, 123pan, Pinduoduo images and Zhihu video. Limit Kuro and Huawei to the reviewed hosts because their parent domains also serve international traffic.
 - id: petit-planet-mainland-download
   status: accepted
   scope: game-download

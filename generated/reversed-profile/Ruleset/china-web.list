@@ -5,6 +5,8 @@ DOMAIN,gmeosconf.qcloud.com
 DOMAIN,gmespeech.qcloud.com
 DOMAIN,hs.wosms.cn
 DOMAIN,id6.me
+DOMAIN,mc.kurogame.com
+DOMAIN,pns.kurogame.com
 DOMAIN,qcloud.rtc.qq.com
 DOMAIN,rh-canvas-files.xiaoyaoyou.com
 DOMAIN,rh-images.xiaoyaoyou.com
@@ -12,7 +14,9 @@ DOMAIN,rtc.qcloud.qq.com
 DOMAIN,sg.global.gme.qcloud.com
 DOMAIN,tcloud.tim.qq.com
 DOMAIN,tqos.anticheatexpert.com
+DOMAIN,update.dbankcdn.com
 DOMAIN,wegame.gtimg.com
+DOMAIN,www.kurogame.com
 DOMAIN,yun.tim.qq.com
 DOMAIN-SUFFIX,007swz.com
 DOMAIN-SUFFIX,010lf.com
@@ -43,6 +47,7 @@ DOMAIN-SUFFIX,1234wu.com
 DOMAIN-SUFFIX,12365auto.com
 DOMAIN-SUFFIX,12371.cn
 DOMAIN-SUFFIX,12377.cn
+DOMAIN-SUFFIX,123pan.com
 DOMAIN-SUFFIX,125yan.com
 DOMAIN-SUFFIX,126.com
 DOMAIN-SUFFIX,135editor.com
@@ -518,6 +523,7 @@ DOMAIN-SUFFIX,baidu.com.hk
 DOMAIN-SUFFIX,baidu.hk
 DOMAIN-SUFFIX,baidujk.com
 DOMAIN-SUFFIX,baidulook.com
+DOMAIN-SUFFIX,baidupcs.com
 DOMAIN-SUFFIX,baidusmartapps.com
 DOMAIN-SUFFIX,baidustatic.com
 DOMAIN-SUFFIX,baiduyl.com
@@ -2835,6 +2841,7 @@ DOMAIN-SUFFIX,pconline.cn
 DOMAIN-SUFFIX,pconline.com.cn
 DOMAIN-SUFFIX,pcsoft.com.cn
 DOMAIN-SUFFIX,pcvideo.com.cn
+DOMAIN-SUFFIX,pddpic.com
 DOMAIN-SUFFIX,pdf.cn
 DOMAIN-SUFFIX,pdf365.cn
 DOMAIN-SUFFIX,pealite.com

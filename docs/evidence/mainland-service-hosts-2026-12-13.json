@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-13",
+  "issue": "https://github.com/ZaunEkko/ekko-rules/issues/181",
+  "method": "Reviewed public pages, DNS answers and first matches for hostname-only connections. Sample addresses are observations, not permanent assignments or download speed measurements.",
+  "records": [
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,baidupcs.com",
+      "sources": [
+        "https://pan.baidu.com/disk/main",
+        "https://cloud.baidu.com/doc/qianfan-api/s/Nmwbqla2d"
+      ],
+      "observation": "Baidu Netdisk references issuecdn.baidupcs.com and Baidu documents downloads from allall02.baidupcs.com. The latter resolved to 113.200.143.12 among other CN addresses."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,123pan.com",
+      "sources": ["https://www.123pan.com/", "https://yun.123pan.cn/Download"],
+      "observation": "The main site and its statics.123pan.com application assets returned HTTP 200. The separate statics.123957.com host failed repeated TLS checks and remains outside this rule."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,pddpic.com",
+      "sources": ["https://mobile.yangkeduo.com/"],
+      "observation": "Pinduoduo's mobile page references img.pddpic.com, commimg.pddpic.com and avatar.pddpic.com. Sample answers included 60.163.143.101."
+    },
+    {
+      "slug": "china-media",
+      "rule": "DOMAIN-SUFFIX,vzuu.com",
+      "sources": ["https://www.zhihu.com/education/video-course/1589280792806739968?section_id=1591809179014078464"],
+      "observation": "Zhihu's course page uses vdn3.vzuu.com for video. Its DNS answers included 122.228.66.192 and 182.244.23.96."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.kurogame.com",
+      "sources": ["https://www.kurogame.com/"],
+      "observation": "The publisher homepage at 106.14.182.151 redirected to www.kurogames.com. The international wutheringwaves.kurogame.com host resolved to 8.219.159.5 in Singapore, so the parent suffix stays out."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,mc.kurogame.com",
+      "sources": ["https://mc.kurogame.com/", "https://mc.kurogames.com/main/news/detail/686"],
+      "observation": "Kuro links the mainland Wuthering Waves site here. The entry host resolved to 39.108.11.94 and redirected to the Chinese event page."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,pns.kurogame.com",
+      "sources": ["https://pns.kurogame.com/"],
+      "observation": "The mainland Punishing Gray Raven entry host resolved to 47.99.242.112 and redirected to pns.kurogames.com."
+    },
+    {
+      "slug": "game-download",
+      "rule": "DOMAIN,zspms-txcdn-media.kurogame.com",
+      "sources": ["https://prod-zspnsalicdn.kurogame.com/prod/client/patch/upgrade_redirect.html?main_channel=46"],
+      "observation": "Kuro publishes an Android installer on this host. DNS answers included 175.12.81.61 and 182.244.23.67."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,update.dbankcdn.com",
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/hmscore-guides/commissioning-faq-0000001050164019/",
+        "https://github.com/SimomYung/unpack_huawei_package"
+      ],
+      "observation": "Huawei identifies the service domain. A public firmware URL uses this exact host, which resolved via hcdnd.hota.gslb.c.cdnhwc6.com. Regional siblings such as appdl-drru.dbankcdn.com remain unaffected."
+    }
+  ]
+}
