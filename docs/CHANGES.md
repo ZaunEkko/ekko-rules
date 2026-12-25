@@ -2358,3 +2358,41 @@ host evidence. No rule changes cover `szbdyd.com`, `zjcdn.com`, `cdntips.net`
 or `123957.com`. DNS, GEOIP, group defaults and Microsoft routing are unchanged.
 
 The corpus now contains 10,241 file rules and 10,242 including FINAL.
+
+## ER-098 — Separate AI downloads
+
+**Date:** 2026-12-25
+
+Both builds expose `📦 AI 下载` immediately after `🧲 海外 AI` in the selector
+list. It follows `♻️ 手动切换` by default and offers `DIRECT` and each
+subscription node. In the rule order, `ai-download` precedes `google-ai`
+so transfers take priority over platform and cloud suffixes. Refresh the
+complete subscription or template to pick up the new group.
+
+- [Comfy Desktop](https://github.com/Comfy-Org/Comfy-Desktop/blob/6b27f70c32d0dd6912cf8f4af23cfc9bbd5d0872/src/main/lib/r2Mirror.ts)
+  serves its [environment catalog](https://desktop-assets.comfy.org/standalone-environments/latest.json)
+  and bundles from `desktop-assets.comfy.org`. The fallback on
+  `storage.googleapis.com` keeps the cloud policy because the bucket is
+  identified by path. Other `comfy.org` hosts now use Overseas AI.
+- The [PyTorch CUDA index](https://download.pytorch.org/whl/cu130/torch/)
+  on `download.pytorch.org` links to wheels on `download-r2.pytorch.org`.
+  Both exact hosts use the download selector.
+- [Hugging Face metadata](https://huggingface.co/.well-known/meta.json) and
+  the [download guide](https://huggingface.co/docs/hub/models-downloading)
+  identify three LFS hosts, two Xet transfer hosts and regional edges
+  under `aws.cdn.hf.co` and `us.gcp.cdn.hf.co`. The
+  [Xet bridge](https://discuss.huggingface.co/t/how-to-get-a-list-of-all-huggingface-download-redirections-to-whitelist/30486)
+  also serves file downloads. The Hub, mixed-use CAS APIs and shared S3
+  hosts keep their existing policies. A public HEAD request for
+  [BERT weights](https://huggingface.co/bert-base-uncased/resolve/main/model.safetensors)
+  returned HTTP 302 to `us.aws.cdn.hf.co`.
+- Public HEAD requests for Civitai model versions
+  [128713](https://civitai.com/api/download/models/128713) and
+  [130072](https://civitai.com/api/download/models/130072) both returned
+  HTTP 307 to the same `civitai-delivery-worker-prod` bucket. Only the
+  exact R2 host in [the list](../sources/rules/ai-download.list) changes
+  policy. The site and initial API request on `civitai.com` use Overseas AI.
+  Signed URLs were discarded.
+
+There are 58 rule files, 59 segments including FINAL, and 10,255 file rules
+(10,256 with FINAL). Full and lite now have 46 and 11 groups respectively.

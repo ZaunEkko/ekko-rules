@@ -157,14 +157,15 @@ class CanonicalSourceTests(unittest.TestCase):
         cls.sources = load_profile_sources(SOURCES)
 
     def test_shape_and_order_snapshot(self) -> None:
-        self.assertEqual(len(self.sources.segments), 58)
-        self.assertEqual(len(self.sources.rule_segments), 57)
-        # The raw list carries both products: 45 for the full one plus the two
+        self.assertEqual(len(self.sources.segments), 59)
+        self.assertEqual(len(self.sources.rule_segments), 58)
+        # The raw list carries both products: 46 for the full one plus the two
         # groups only the lite product publishes.
-        self.assertEqual(len(self.sources.proxy_groups), 47)
-        self.assertEqual(len(self.sources.segments_for("core")), 58)
-        self.assertEqual(len(self.sources.rule_segments_for("core")), 57)
-        self.assertEqual(len(self.sources.proxy_groups_for("core")), 45)
+        self.assertEqual(len(self.sources.proxy_groups), 48)
+        self.assertEqual(len(self.sources.segments_for("core")), 59)
+        self.assertEqual(len(self.sources.rule_segments_for("core")), 58)
+        self.assertEqual(len(self.sources.proxy_groups_for("core")), 46)
+        self.assertEqual(len(self.sources.proxy_groups_for("lite")), 11)
         self.assertEqual(self.sources.terminal.slug, "final")
         self.assertEqual(self.sources.terminal.target, "🐟 漏网之鱼")
         self.assertNotIn(
@@ -179,6 +180,7 @@ class CanonicalSourceTests(unittest.TestCase):
                 "🧲 OpenAI",
                 "🧲 Claude",
                 "🧲 海外 AI",
+                "📦 AI 下载",
                 "🔎 Google",
                 "🗣 社交媒体",
                 "📲 聊天软件",
@@ -234,6 +236,11 @@ class CanonicalSourceTests(unittest.TestCase):
                 ["REJECT", "♻️ 手动切换", "DIRECT", "__ALL_SUBSCRIPTION_NODES__"],
             )
         expected_group_members = {
+            "📦 AI 下载": [
+                "♻️ 手动切换",
+                "DIRECT",
+                "__ALL_SUBSCRIPTION_NODES__",
+            ],
             "🪪 身份与资格验证": [
                 "♻️ 手动切换",
                 "DIRECT",
@@ -2586,8 +2593,8 @@ class GenerationTests(unittest.TestCase):
                     self.assertNotIn(f"/{alias_slug}.list", active_text)
                     self.assertNotIn(f"/{alias_slug}.yaml", active_text)
                     self.assertNotIn(f"RULE-SET,{alias_slug},", active_text)
-        self.assertEqual(len(self.sources.rule_segments), 57)
-        self.assertEqual(len(self.sources.segments), 58)
+        self.assertEqual(len(self.sources.rule_segments), 58)
+        self.assertEqual(len(self.sources.segments), 59)
 
     def test_stale_file_is_detected_by_check_mode(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -3259,7 +3266,7 @@ class ChinaSuffixFallbackTests(unittest.TestCase):
 class LiteProductTests(unittest.TestCase):
     """The lite product is the same corpus behind fewer switches.
 
-    It exists so someone who does not want to think about forty-two policies
+    It exists so someone who does not want to think about individual policies
     can still get the routing. What it may not do is change where traffic
     goes: folding a group is a decision about how many knobs the user sees,
     never about whether a rule ends up direct, proxied or rejected.
@@ -3290,6 +3297,60 @@ class LiteProductTests(unittest.TestCase):
             for segment in self.sources.rule_segments_for("lite")
         }
         self.assertEqual(core, lite, "the lite product must not change a single rule")
+
+    def test_ai_downloads_take_precedence_over_platform_and_storage_suffixes(self) -> None:
+        exact_hosts = (
+            "desktop-assets.comfy.org",
+            "download.pytorch.org",
+            "download-r2.pytorch.org",
+            "civitai-delivery-worker-prod.5ac0637cfd0766c97916cefa3764fbdf.r2.cloudflarestorage.com",
+            "cdn-lfs.hf.co",
+            "cdn-lfs-us-1.hf.co",
+            "cdn-lfs-eu-1.hf.co",
+            "cas-bridge.xethub.hf.co",
+            "transfer.xethub.hf.co",
+            "transfer.xethub-eu.hf.co",
+        )
+        cases = {host: f"DOMAIN,{host}" for host in exact_hosts}
+        cases.update({
+            "us.aws.cdn.hf.co": "DOMAIN-SUFFIX,aws.cdn.hf.co",
+            "eu-west-3.aws.cdn.hf.co": "DOMAIN-SUFFIX,aws.cdn.hf.co",
+            "us.gcp.cdn.hf.co": "DOMAIN-SUFFIX,us.gcp.cdn.hf.co",
+            "asia-southeast1.us.gcp.cdn.hf.co": "DOMAIN-SUFFIX,us.gcp.cdn.hf.co",
+        })
+        for product in PRODUCTS:
+            for domain, rule in cases.items():
+                with self.subTest(product=product, domain=domain):
+                    self.assertEqual(
+                        first_match(self.sources, product=product, domain=domain),
+                        {"slug": "ai-download", "target": "📦 AI 下载", "rule": rule},
+                    )
+
+    def test_ai_downloads_leave_sites_apis_mirrors_and_other_tenants_alone(self) -> None:
+        cases = {
+            "google-ai": (
+                "comfy.org", "cloud.comfy.org", "registry.comfy.org", "api.comfy.org",
+                "other.desktop-assets.comfy.org", "civitai.com", "image.civitai.com",
+                "huggingface.co", "hf.co", "cas-server.xethub.hf.co",
+                "cas-server.xethub-eu.hf.co", "other.cdn.hf.co",
+            ),
+            "overseas-cloud": (
+                "other.5ac0637cfd0766c97916cefa3764fbdf.r2.cloudflarestorage.com",
+                "storage.googleapis.com",
+            ),
+            "developer-platforms": ("github.com", "pypi.org"),
+            "china-web": ("gitcode.com", "modelscope.cn"),
+            "china-cloud": ("mirrors.aliyun.com", "mirrors.cloud.tencent.com"),
+            "final": ("pytorch.org", "download.pytorch.org.example", "notcomfy.org"),
+        }
+        for product in PRODUCTS:
+            for slug, domains in cases.items():
+                for domain in domains:
+                    with self.subTest(product=product, domain=domain):
+                        result = first_match(self.sources, product=product, domain=domain)
+                        self.assertEqual(result["slug"], slug)
+                        if slug == "google-ai":
+                            self.assertEqual(result["target"], "🧲 海外 AI")
 
     def test_identity_verification_endpoints_in_both_products(self) -> None:
         slug = "identity-verification"

@@ -378,6 +378,7 @@ async function assertShadowrocketNativeOutput() {
     "🔞 NSFW = select,REJECT,♻️ 手动切换,DIRECT",
     "policy-select-name=REJECT",
     "🧲 OpenAI = select,♻️ 手动切换,DIRECT",
+    "📦 AI 下载 = select,♻️ 手动切换,DIRECT",
     "policy-select-name=♻️ 手动切换",
   ];
   const missing = required.filter((marker) => !output.includes(marker));
@@ -411,9 +412,9 @@ async function assertShadowrocketNativeOutput() {
         .split(/\r?\n/)
         .filter((line) => /^[^#;\s].*?\s*=/.test(line)).length
     : 0;
-  if (groupCount !== 45) {
+  if (groupCount !== 46) {
     throw new Error(
-      `Shadowrocket complete config expected 45 policy groups, got ${groupCount}.`,
+      `Shadowrocket complete config expected 46 policy groups, got ${groupCount}.`,
     );
   }
   console.log(JSON.stringify({

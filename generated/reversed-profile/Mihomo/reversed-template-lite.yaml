@@ -26,6 +26,13 @@ proxy-groups:
   - DIRECT
   use:
   - subscription
+- name: 📦 AI 下载
+  type: select
+  proxies:
+  - ♻️ 手动切换
+  - DIRECT
+  use:
+  - subscription
 - name: 🎮 游戏平台
   type: select
   proxies:
@@ -125,6 +132,13 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-profile/Providers/Ruleset/claude.yaml
     path: ./ruleset/claude.yaml
+    interval: 86400
+  ai-download:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-profile/Providers/Ruleset/ai-download.yaml
+    path: ./ruleset/ai-download.yaml
     interval: 86400
   google-ai:
     type: http
@@ -484,6 +498,7 @@ rules:
 - RULE-SET,advertising-curated,🛑 广告拦截
 - RULE-SET,openai,🧲 海外 AI
 - RULE-SET,claude,🧲 海外 AI
+- RULE-SET,ai-download,📦 AI 下载
 - RULE-SET,google-ai,🧲 海外 AI
 - RULE-SET,discord,🚀 国外服务
 - RULE-SET,instagram,🚀 国外服务
