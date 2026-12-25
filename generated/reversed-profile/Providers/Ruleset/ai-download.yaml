@@ -1,0 +1,13 @@
+payload:
+- DOMAIN,desktop-assets.comfy.org
+- DOMAIN,download.pytorch.org
+- DOMAIN,download-r2.pytorch.org
+- DOMAIN,civitai-delivery-worker-prod.5ac0637cfd0766c97916cefa3764fbdf.r2.cloudflarestorage.com
+- DOMAIN,cdn-lfs.hf.co
+- DOMAIN,cdn-lfs-us-1.hf.co
+- DOMAIN,cdn-lfs-eu-1.hf.co
+- DOMAIN,cas-bridge.xethub.hf.co
+- DOMAIN,transfer.xethub.hf.co
+- DOMAIN,transfer.xethub-eu.hf.co
+- DOMAIN-SUFFIX,aws.cdn.hf.co
+- DOMAIN-SUFFIX,us.gcp.cdn.hf.co

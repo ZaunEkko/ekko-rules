@@ -128,6 +128,7 @@ function shadowrocketGroupLines(body) {
 function assertEkkoShadowrocketPolicies(body, configId) {
   const shared = [
     "♻️ 手动切换 = select,PROXY,DIRECT",
+    "📦 AI 下载 = select,♻️ 手动切换,DIRECT",
     "🛑 广告拦截 = select,REJECT,♻️ 手动切换,DIRECT",
     "🔞 NSFW = select,REJECT,♻️ 手动切换,DIRECT",
     "🌏 国内网站 = select,DIRECT,♻️ 手动切换",
@@ -149,9 +150,9 @@ function assertEkkoShadowrocketPolicies(body, configId) {
   }
   if (configId === "ekko-lite") {
     const groups = shadowrocketGroupLines(body);
-    if (groups.length !== 10) {
+    if (groups.length !== expected.length) {
       throw new Error(
-        `ekko-lite: expected 10 native Shadowrocket groups, got ${groups.length}`,
+        `ekko-lite: expected ${expected.length} native Shadowrocket groups, got ${groups.length}`,
       );
     }
   }

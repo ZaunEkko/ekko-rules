@@ -123,7 +123,7 @@ export function liteRemoteConfig(fixedConfigPath: string): RemoteConfigPreset {
   return {
     id: LITE_REMOTE_CONFIG_ID,
     label: "Ekko Rules 精简",
-    description: "同一套规则，策略组从 42 个收成 10 个",
+    description: "保留 11 个策略组，AI 下载可单独选节点",
     value: fixedConfigPath.replace(/\.ini$/, "-lite.ini"),
     builtin: true,
   };

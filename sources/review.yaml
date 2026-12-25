@@ -1,5 +1,5 @@
 schema_version: 1
-reviewed_on: 2026-12-13
+reviewed_on: 2026-12-25
 purpose: Non-generating review queue for historical, uncertain, legacy, brand-defense, personal/community, or relocation evidence. Entries never change generated routing by themselves; phase_2_candidate records are historical labels, not current products.
 allowed_statuses:
 - observe
@@ -10,6 +10,27 @@ allowed_statuses:
 - candidate-move
 - accepted
 items:
+- id: ai-download
+  status: accepted
+  scope: ai-download, google-ai
+  summary: Both builds let users select a separate route for AI file transfers.
+  evidence:
+  - docs/CHANGES.md#er-098--separate-ai-downloads
+  - sources/rules/ai-download.list
+  - sources/rules/google-ai.list
+  - https://github.com/Comfy-Org/Comfy-Desktop/blob/6b27f70c32d0dd6912cf8f4af23cfc9bbd5d0872/src/main/lib/r2Mirror.ts
+  - https://download.pytorch.org/whl/cu130/torch/
+  - https://huggingface.co/.well-known/meta.json
+  - https://huggingface.co/docs/hub/models-downloading
+  - https://discuss.huggingface.co/t/how-to-get-a-list-of-all-huggingface-download-redirections-to-whitelist/30486
+  - https://civitai.com/api/download/models/128713
+  - https://civitai.com/api/download/models/130072
+  first_observed: '2026-12-25'
+  last_verified: '2026-12-25'
+  phase_2_candidate: none
+  recommended_action: keep
+  current_product: standard
+  resolution: ER-098 matches reviewed transfer hosts before the AI and cloud suffixes. The selector lists manual selection first. Comfy and Civitai join Overseas AI for ordinary site traffic.
 - id: mainland-service-downloads-181
   status: accepted
   scope: china-web, china-media, game-download

@@ -126,13 +126,13 @@ Download it, replace `PUT_YOUR_SUBSCRIPTION_URL_HERE` with your own subscription
 
 The rules are public, so they also work in any Subconverter frontend that accepts a custom remote configuration: set the output to `Clash` and the remote configuration to one of these two.
 
-Full build, 45 policy groups:
+Full build, 46 policy groups:
 
 ```text
 https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-profile/config/ekko-rules.ini
 ```
 
-Lite build, 10 policy groups, routing identical to the full one:
+Lite build, 11 policy groups, routing identical to the full one:
 
 ```text
 https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-profile/config/ekko-rules-lite.ini
@@ -146,6 +146,7 @@ Ekko Rules focuses on traffic that commonly needs a dedicated node or region:
 
 - **Ad blocking**: `🛑 广告拦截` uses pinned anchored domain rules and defaults to `REJECT`, while remaining manually switchable to a node or `DIRECT`;
 - **AI and design tools**: OpenAI and Claude have separate groups. The Claude group covers the main site, MCP Apps sandbox, developer site, page hosting, and official redirects. Gemini, Grok, Microsoft AI, Cursor, Hugging Face, Perplexity, Poe, OpenRouter, Mistral, Groq, Figma, and international Kimi, Z.ai, Qwen, and MiniMax sites use `🧲 海外 AI`. Official overseas generators share that group: music and voice tools such as Suno, Udio, AIVA, and Stable Audio; video tools such as Runway, Pika, and Luma; image/design tools such as Midjourney, Ideogram, Leonardo, and Recraft; and Meshy 3D. Only reviewed product domains are matched, not shared CDNs or every `.ai` domain. DeepSeek, Xiaohongshu, and mainland Chinese AI services such as Seko, Kling, Vidu, Jimeng, Hailuo, LiblibAI, RunningHub, Tusi, MOKI, and Chanjing use the default-direct `🌏 国内网站` group;
+- **📦 AI 下载 (AI downloads)** lets both builds use a separate node for ComfyUI desktop environments, PyTorch packages, Hugging Face transfers, and Civitai model storage. It follows `♻️ 手动切换` by default and also offers `DIRECT`. Comfy, Hugging Face, and Civitai websites and APIs use `🧲 海外 AI`. All paths on a host share one policy. Refresh the full subscription or template to add the selector to an existing configuration.
 - **Major streaming**: YouTube, Netflix, Disney+, Apple TV+, `🎬 HBO GO/MAX`, Prime Video, DAZN, and TikTok are handled separately; HBO GO and Max share one group, while DAZN remains independent;
 - **Regional media**: US long-tail services use `🎬 美国流媒体`, with separate handling for HMT, Bilibili HMT, Southeast Asia, Japan, Korea, iQIYI, and mainland Chinese media; verified third-party mainland video APIs and their dedicated playback hosts use the default-direct `🌏 国内流媒体` group so high-volume playback does not fall through to the proxy fallback;
 - **Gaming**: mainland Chinese launchers, login, community, and voice services use the default-DIRECT `🌏 国内网站` group; dedicated download endpoints use default-DIRECT `🎮 游戏下载`; `🎮 游戏平台` is reserved for overseas platforms and defaults to `♻️ 手动切换`;
@@ -163,16 +164,16 @@ Ekko Rules focuses on traffic that commonly needs a dedicated node or region:
 
 All groups remain manually switchable and automatic latency testing is disabled; `🛑 广告拦截` and `🔞 NSFW` default to `REJECT`. If blocking affects login, playback, purchases, notifications, or telemetry in a particular app, temporarily switch `🛑 广告拦截` to `DIRECT` or another policy.
 
-## Lite build: same routing, 10 policy groups
+## Lite build: same routing, 11 policy groups
 
-Forty-five groups exist so that each kind of traffic can be pointed at its own node. If you do not need that, what you get instead is a screen of dropdowns to work through. The lite build folds them together:
+Forty-six groups exist so that each kind of traffic can be pointed at its own node. If you do not need that, what you get instead is a screen of dropdowns to work through. The lite build folds them together:
 
 | | Full | Lite |
 |---|---|---|
-| Policy groups | 45 | 10 |
-| Routing segments | 58 | 58, unchanged |
+| Policy groups | 46 | 11 |
+| Routing segments | 59 | 59 |
 
-The ten that remain are `♻️ 手动切换`, `🌏 国内网站`, `🎬 流媒体`, `🧲 海外 AI`, `🎮 游戏平台`, `🎮 游戏下载`, `🚀 国外服务`, `🛑 广告拦截`, `🔞 NSFW`, and `🐟 漏网之鱼`.
+The eleven that remain are `♻️ 手动切换`, `🌏 国内网站`, `🎬 流媒体`, `🧲 海外 AI`, `📦 AI 下载`, `🎮 游戏平台`, `🎮 游戏下载`, `🚀 国外服务`, `🛑 广告拦截`, `🔞 NSFW`, and `🐟 漏网之鱼`.
 
 **Behaviour does not change.** Folding removes no rules; it retargets the full build's fine-grained policies onto merged groups. The ones that each had a group of their own and all defaulted to a proxy — OpenAI, Claude, Adobe, the individual streaming services, social, developer services, overseas cloud, overseas shopping — go to `🚀 国外服务` or `🎬 流媒体`; the mainland groups that defaulted to direct go to `🌏 国内网站`. Every rule still has the same effective action and match order; tests compare the two products segment by segment.
 

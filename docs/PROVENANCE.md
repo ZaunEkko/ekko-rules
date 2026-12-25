@@ -2,7 +2,7 @@
 
 ## Current canonical product
 
-The sanitized `sources/` tree is the sole normal-generation input. Generation is offline and does not fetch upstream projects, Git history, DNS, or an MMDB. The current manifest defines two builds of one product over the same corpus: 57 rule files, 58 ordered segments including FINAL, and 10,242 rules including FINAL, with 45 proxy groups in the full build and 10 in the lite build. The lite build changes only the policy a segment targets, never the rules or their order, and `LiteProductTests` holds the two to the same effective action on every segment. Subconverter and Mihomo consume the same ordered corpus through one entry point per build.
+The sanitized `sources/` tree is the sole normal-generation input. Generation is offline and does not fetch upstream projects, Git history, DNS, or an MMDB. The current manifest defines two builds of one product over the same corpus: 58 rule files, 59 ordered segments including FINAL, and 10,256 rules including FINAL, with 46 proxy groups in the full build and 11 in the lite build. The lite build changes only the policy a segment targets, never the rules or their order, and `LiteProductTests` holds the two to the same effective action on every segment. Subconverter and Mihomo consume the same ordered corpus through one entry point per build.
 
 The product contains 207 destination-IP matchers, all with `no-resolve`. It publishes no automatic-latency group, proxy-provider health probe, Full/local preset, Extended variant, or repository-owned Clash base configuration.
 
@@ -21,7 +21,7 @@ Accordingly, the historical expanded profile should not be described as the curr
 
 ## Current rule accounting
 
-The 10,241 file rules are partitioned by evidence boundary. Each figure is the
+The 10,255 file rules are partitioned by evidence boundary. Each figure is the
 sum of the segments in that boundary, taken from the canonical tree rather than
 carried forward, because the previous revision of this table had drifted: it
 partitioned 10,027 rules and split the mainland and remainder categories 369
@@ -35,15 +35,17 @@ rules apart from what the sources actually held.
 | Overseas shopping curation | 76 | Reviewed per host: overseas retail and cross-border forwarding roots whose storefront, availability or bot challenge depends on which exit reaches them |
 | Finance and account registration curation | 44 | Reviewed per host: payments, virtual cards, SMS receipt and overseas banks and brokers, each resolved before admission and each geo-sensitive enough that the exit is part of the account |
 | Identity and eligibility verification curation | 19 | Provider documentation and public verification flows identify the dedicated endpoints. [Service review](CHANGES.md#er-093--add-an-identity-and-eligibility-verification-policy) |
-| Specialized, private/local, and service corpus | 2,535 | Current canonical curation; combines reconstructed factual indicators with subsequent independent rebuilding and additions |
+| Specialized, private/local, and service corpus | 2,549 | Current canonical curation; combines reconstructed factual indicators with subsequent independent rebuilding and additions |
 
 No component of the current product derives from a third-party rule list. ER-047 retired the two pinned `v2fly/domain-list-community` imports that once carried 2,331 rules, and with them the `Copyright (c) 2018-2019 V2Ray` attribution they required.
 
-The final 2,535-rule category is not a claim of wholly original authorship or a single upstream. Original per-rule source boundaries were not recoverable. It identifies rules whose current inclusion, order, target, and maintenance are governed directly by this repository rather than the frozen recovery selection or one of the observation-derived pipelines.
+The final 2,549-rule category is not a claim of wholly original authorship or a single upstream. Original per-rule source boundaries were not recoverable. It identifies rules whose current inclusion, order, target, and maintenance are governed directly by this repository rather than the frozen recovery selection or one of the observation-derived pipelines.
 
 ## Direct canonical inputs
 
 ### Repository-maintained rules and policy
+
+ER-098 places 12 dedicated file delivery rules in `ai-download` before the AI and cloud suffixes. The two additional platform suffixes in `google-ai` cover Comfy and Civitai. The [source review and redirect observations](CHANGES.md#er-098--separate-ai-downloads) identify the official download metadata, PyTorch index and Civitai bucket used to select these hosts. All 14 rules count toward the specialized service corpus.
 
 ER-095 adds the exact mainland Petit Planet download host to `game-download` based on the owner's connection trace and a public DNS lookup. [Observation and routing decision](CHANGES.md#er-095--route-petit-planet-downloads)
 
