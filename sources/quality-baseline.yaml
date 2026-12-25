@@ -1,15 +1,15 @@
 schema_version: 1
 phase: public-single-product
-measured_on: '2026-12-13'
+measured_on: '2026-12-25'
 products:
   core:
     scope:
-      rule_files: 57
-      rule_segments: 57
+      rule_files: 58
+      rule_segments: 58
       terminal_segments: 1
-      proxy_groups: 45
-      rules_in_files: 10241
-      rules_with_terminal: 10242
+      proxy_groups: 46
+      rules_in_files: 10255
+      rules_with_terminal: 10256
       destination_ip_rules: 207
       destination_ip_rules_without_no_resolve: 0
     first_match_unreachable:
@@ -27,12 +27,12 @@ products:
         union: 41
   lite:
     scope:
-      rule_files: 57
-      rule_segments: 57
+      rule_files: 58
+      rule_segments: 58
       terminal_segments: 1
-      proxy_groups: 10
-      rules_in_files: 10241
-      rules_with_terminal: 10242
+      proxy_groups: 11
+      rules_in_files: 10255
+      rules_with_terminal: 10256
       destination_ip_rules: 207
       destination_ip_rules_without_no_resolve: 0
     first_match_unreachable:

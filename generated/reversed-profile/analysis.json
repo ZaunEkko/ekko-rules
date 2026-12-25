@@ -3,10 +3,10 @@
   "products": {
     "core": {
       "summary": {
-        "proxy_group_count": 45,
-        "ruleset_count": 57,
-        "segment_count": 58,
-        "rule_count": 10242,
+        "proxy_group_count": 46,
+        "ruleset_count": 58,
+        "segment_count": 59,
+        "rule_count": 10256,
         "destination_ip_rule_count": 207
       },
       "quality": {
@@ -135,22 +135,36 @@
           "index": 8,
           "manifest_order": 8,
           "start": 751,
-          "end": 825,
-          "count": 75,
-          "target": "🧲 海外 AI",
-          "slug": "google-ai",
+          "end": 762,
+          "count": 12,
+          "target": "📦 AI 下载",
+          "slug": "ai-download",
           "scope": "both",
           "rule_types": {
-            "DOMAIN": 11,
-            "DOMAIN-SUFFIX": 63,
-            "DOMAIN-KEYWORD": 1
+            "DOMAIN": 10,
+            "DOMAIN-SUFFIX": 2
           }
         },
         {
           "index": 9,
           "manifest_order": 9,
-          "start": 826,
-          "end": 853,
+          "start": 763,
+          "end": 839,
+          "count": 77,
+          "target": "🧲 海外 AI",
+          "slug": "google-ai",
+          "scope": "both",
+          "rule_types": {
+            "DOMAIN": 11,
+            "DOMAIN-SUFFIX": 65,
+            "DOMAIN-KEYWORD": 1
+          }
+        },
+        {
+          "index": 10,
+          "manifest_order": 10,
+          "start": 840,
+          "end": 867,
           "count": 28,
           "target": "🎙 Discord",
           "slug": "discord",
@@ -160,10 +174,10 @@
           }
         },
         {
-          "index": 10,
-          "manifest_order": 10,
-          "start": 854,
-          "end": 927,
+          "index": 11,
+          "manifest_order": 11,
+          "start": 868,
+          "end": 941,
           "count": 74,
           "target": "🗣 社交媒体",
           "slug": "instagram",
@@ -173,10 +187,10 @@
           }
         },
         {
-          "index": 11,
-          "manifest_order": 11,
-          "start": 928,
-          "end": 947,
+          "index": 12,
+          "manifest_order": 12,
+          "start": 942,
+          "end": 961,
           "count": 20,
           "target": "📪 邮件服务",
           "slug": "mail",
@@ -187,10 +201,10 @@
           }
         },
         {
-          "index": 12,
-          "manifest_order": 12,
-          "start": 948,
-          "end": 998,
+          "index": 13,
+          "manifest_order": 13,
+          "start": 962,
+          "end": 1012,
           "count": 51,
           "target": "📲 聊天软件",
           "slug": "line",
@@ -202,10 +216,10 @@
           }
         },
         {
-          "index": 13,
-          "manifest_order": 13,
-          "start": 999,
-          "end": 1042,
+          "index": 14,
+          "manifest_order": 14,
+          "start": 1013,
+          "end": 1056,
           "count": 44,
           "target": "💳 金融服务",
           "slug": "finance",
@@ -215,10 +229,10 @@
           }
         },
         {
-          "index": 14,
-          "manifest_order": 14,
-          "start": 1043,
-          "end": 1102,
+          "index": 15,
+          "manifest_order": 15,
+          "start": 1057,
+          "end": 1116,
           "count": 60,
           "target": "📲 聊天软件",
           "slug": "whatsapp",
@@ -233,10 +247,10 @@
           }
         },
         {
-          "index": 15,
-          "manifest_order": 15,
-          "start": 1103,
-          "end": 1156,
+          "index": 16,
+          "manifest_order": 16,
+          "start": 1117,
+          "end": 1170,
           "count": 54,
           "target": "🗣 社交媒体",
           "slug": "social-platforms",
@@ -247,10 +261,10 @@
           }
         },
         {
-          "index": 16,
-          "manifest_order": 16,
-          "start": 1157,
-          "end": 1357,
+          "index": 17,
+          "manifest_order": 17,
+          "start": 1171,
+          "end": 1371,
           "count": 201,
           "target": "🧑‍💻 开发服务",
           "slug": "developer-platforms",
@@ -261,10 +275,10 @@
           }
         },
         {
-          "index": 17,
-          "manifest_order": 17,
-          "start": 1358,
-          "end": 1392,
+          "index": 18,
+          "manifest_order": 18,
+          "start": 1372,
+          "end": 1406,
           "count": 35,
           "target": "🎨 Adobe",
           "slug": "adobe",
@@ -275,10 +289,10 @@
           }
         },
         {
-          "index": 18,
-          "manifest_order": 18,
-          "start": 1393,
-          "end": 1484,
+          "index": 19,
+          "manifest_order": 19,
+          "start": 1407,
+          "end": 1498,
           "count": 92,
           "target": "🎮 游戏下载",
           "slug": "game-download",
@@ -289,10 +303,10 @@
           }
         },
         {
-          "index": 19,
-          "manifest_order": 19,
-          "start": 1485,
-          "end": 1557,
+          "index": 20,
+          "manifest_order": 20,
+          "start": 1499,
+          "end": 1571,
           "count": 73,
           "target": "🎮 游戏平台",
           "slug": "game-platform",
@@ -304,10 +318,10 @@
           }
         },
         {
-          "index": 20,
-          "manifest_order": 20,
-          "start": 1558,
-          "end": 1604,
+          "index": 21,
+          "manifest_order": 21,
+          "start": 1572,
+          "end": 1618,
           "count": 47,
           "target": "🔞 NSFW",
           "slug": "nsfw",
@@ -317,10 +331,10 @@
           }
         },
         {
-          "index": 21,
-          "manifest_order": 21,
-          "start": 1605,
-          "end": 1631,
+          "index": 22,
+          "manifest_order": 22,
+          "start": 1619,
+          "end": 1645,
           "count": 27,
           "target": "🎬 韩国媒体",
           "slug": "media-korea",
@@ -331,10 +345,10 @@
           }
         },
         {
-          "index": 22,
-          "manifest_order": 22,
-          "start": 1632,
-          "end": 1643,
+          "index": 23,
+          "manifest_order": 23,
+          "start": 1646,
+          "end": 1657,
           "count": 12,
           "target": "🎬 港澳台媒体",
           "slug": "media-taiwan",
@@ -345,10 +359,10 @@
           }
         },
         {
-          "index": 23,
-          "manifest_order": 23,
-          "start": 1644,
-          "end": 1668,
+          "index": 24,
+          "manifest_order": 24,
+          "start": 1658,
+          "end": 1682,
           "count": 25,
           "target": "🎬 PrimeVideo",
           "slug": "prime-video",
@@ -361,10 +375,10 @@
           }
         },
         {
-          "index": 24,
-          "manifest_order": 24,
-          "start": 1669,
-          "end": 1700,
+          "index": 25,
+          "manifest_order": 25,
+          "start": 1683,
+          "end": 1714,
           "count": 32,
           "target": "🎬 港澳台媒体",
           "slug": "viutv",
@@ -377,10 +391,10 @@
           }
         },
         {
-          "index": 25,
-          "manifest_order": 25,
-          "start": 1701,
-          "end": 1726,
+          "index": 26,
+          "manifest_order": 26,
+          "start": 1715,
+          "end": 1740,
           "count": 26,
           "target": "🎬 日本媒体",
           "slug": "media-japan",
@@ -391,10 +405,10 @@
           }
         },
         {
-          "index": 26,
-          "manifest_order": 26,
-          "start": 1727,
-          "end": 1743,
+          "index": 27,
+          "manifest_order": 27,
+          "start": 1741,
+          "end": 1757,
           "count": 17,
           "target": "🎬 YouTube",
           "slug": "youtube",
@@ -404,10 +418,10 @@
           }
         },
         {
-          "index": 27,
-          "manifest_order": 27,
-          "start": 1744,
-          "end": 1747,
+          "index": 28,
+          "manifest_order": 28,
+          "start": 1758,
+          "end": 1761,
           "count": 4,
           "target": "🎵 音乐平台",
           "slug": "tidal",
@@ -417,10 +431,10 @@
           }
         },
         {
-          "index": 28,
-          "manifest_order": 28,
-          "start": 1748,
-          "end": 1909,
+          "index": 29,
+          "manifest_order": 29,
+          "start": 1762,
+          "end": 1923,
           "count": 162,
           "target": "🎬 DisneyPlus",
           "slug": "disney-plus",
@@ -431,10 +445,10 @@
           }
         },
         {
-          "index": 29,
-          "manifest_order": 29,
-          "start": 1910,
-          "end": 1951,
+          "index": 30,
+          "manifest_order": 30,
+          "start": 1924,
+          "end": 1965,
           "count": 42,
           "target": "🎬 HBO GO/MAX",
           "slug": "hbo-go",
@@ -447,10 +461,10 @@
           }
         },
         {
-          "index": 30,
-          "manifest_order": 30,
-          "start": 1952,
-          "end": 1966,
+          "index": 31,
+          "manifest_order": 31,
+          "start": 1966,
+          "end": 1980,
           "count": 15,
           "target": "🎬 Dazn",
           "slug": "dazn",
@@ -461,10 +475,10 @@
           }
         },
         {
-          "index": 31,
-          "manifest_order": 31,
-          "start": 1967,
-          "end": 1974,
+          "index": 32,
+          "manifest_order": 32,
+          "start": 1981,
+          "end": 1988,
           "count": 8,
           "target": "🎬 AppleTV+",
           "slug": "apple-tv-plus",
@@ -476,10 +490,10 @@
           }
         },
         {
-          "index": 32,
-          "manifest_order": 32,
-          "start": 1975,
-          "end": 1981,
+          "index": 33,
+          "manifest_order": 33,
+          "start": 1989,
+          "end": 1995,
           "count": 7,
           "target": "🎬 东南亚媒体",
           "slug": "bilibili-sea",
@@ -491,10 +505,10 @@
           }
         },
         {
-          "index": 33,
-          "manifest_order": 33,
-          "start": 1982,
-          "end": 1996,
+          "index": 34,
+          "manifest_order": 34,
+          "start": 1996,
+          "end": 2010,
           "count": 15,
           "target": "🎬 B站港澳台",
           "slug": "bilibili-hmt",
@@ -505,10 +519,10 @@
           }
         },
         {
-          "index": 34,
-          "manifest_order": 34,
-          "start": 1997,
-          "end": 2016,
+          "index": 35,
+          "manifest_order": 35,
+          "start": 2011,
+          "end": 2030,
           "count": 20,
           "target": "🎬 爱奇艺国际",
           "slug": "iqiyi",
@@ -519,10 +533,10 @@
           }
         },
         {
-          "index": 35,
-          "manifest_order": 35,
-          "start": 2017,
-          "end": 2071,
+          "index": 36,
+          "manifest_order": 36,
+          "start": 2031,
+          "end": 2085,
           "count": 55,
           "target": "🎵 音乐平台",
           "slug": "spotify",
@@ -534,10 +548,10 @@
           }
         },
         {
-          "index": 36,
-          "manifest_order": 36,
-          "start": 2072,
-          "end": 2283,
+          "index": 37,
+          "manifest_order": 37,
+          "start": 2086,
+          "end": 2297,
           "count": 212,
           "target": "🌏 国内流媒体",
           "slug": "china-media",
@@ -548,10 +562,10 @@
           }
         },
         {
-          "index": 37,
-          "manifest_order": 37,
-          "start": 2284,
-          "end": 2306,
+          "index": 38,
+          "manifest_order": 38,
+          "start": 2298,
+          "end": 2320,
           "count": 23,
           "target": "🎶 TikTok",
           "slug": "tiktok",
@@ -564,10 +578,10 @@
           }
         },
         {
-          "index": 38,
-          "manifest_order": 38,
-          "start": 2307,
-          "end": 2359,
+          "index": 39,
+          "manifest_order": 39,
+          "start": 2321,
+          "end": 2373,
           "count": 53,
           "target": "🎬 Netflix",
           "slug": "netflix",
@@ -582,10 +596,10 @@
           }
         },
         {
-          "index": 39,
-          "manifest_order": 39,
-          "start": 2360,
-          "end": 2440,
+          "index": 40,
+          "manifest_order": 40,
+          "start": 2374,
+          "end": 2454,
           "count": 81,
           "target": "☁️ 云盘服务",
           "slug": "cloud-storage",
@@ -597,10 +611,10 @@
           }
         },
         {
-          "index": 40,
-          "manifest_order": 40,
-          "start": 2441,
-          "end": 2480,
+          "index": 41,
+          "manifest_order": 41,
+          "start": 2455,
+          "end": 2494,
           "count": 40,
           "target": "🍎 苹果服务",
           "slug": "apple",
@@ -613,10 +627,10 @@
           }
         },
         {
-          "index": 41,
-          "manifest_order": 41,
-          "start": 2481,
-          "end": 2535,
+          "index": 42,
+          "manifest_order": 42,
+          "start": 2495,
+          "end": 2549,
           "count": 55,
           "target": "🎬 美国流媒体",
           "slug": "us-media",
@@ -626,10 +640,10 @@
           }
         },
         {
-          "index": 42,
-          "manifest_order": 42,
-          "start": 2536,
-          "end": 2565,
+          "index": 43,
+          "manifest_order": 43,
+          "start": 2550,
+          "end": 2579,
           "count": 30,
           "target": "🌏 国外流媒体",
           "slug": "global-media",
@@ -639,10 +653,10 @@
           }
         },
         {
-          "index": 43,
-          "manifest_order": 43,
-          "start": 2566,
-          "end": 6849,
+          "index": 44,
+          "manifest_order": 44,
+          "start": 2580,
+          "end": 6863,
           "count": 4284,
           "target": "🌏 国内网站",
           "slug": "china-web",
@@ -654,10 +668,10 @@
           }
         },
         {
-          "index": 44,
-          "manifest_order": 44,
-          "start": 6850,
-          "end": 7398,
+          "index": 45,
+          "manifest_order": 45,
+          "start": 6864,
+          "end": 7412,
           "count": 549,
           "target": "🎮 游戏平台",
           "slug": "game-platform-late-recovery",
@@ -669,10 +683,10 @@
           }
         },
         {
-          "index": 45,
-          "manifest_order": 45,
-          "start": 7399,
-          "end": 7506,
+          "index": 46,
+          "manifest_order": 46,
+          "start": 7413,
+          "end": 7520,
           "count": 108,
           "target": "🎬 B站港澳台",
           "slug": "bilibili-hmt-late-recovery",
@@ -684,10 +698,10 @@
           }
         },
         {
-          "index": 46,
-          "manifest_order": 46,
-          "start": 7507,
-          "end": 7542,
+          "index": 47,
+          "manifest_order": 47,
+          "start": 7521,
+          "end": 7556,
           "count": 36,
           "target": "🎬 爱奇艺国际",
           "slug": "iqiyi-late-recovery",
@@ -698,10 +712,10 @@
           }
         },
         {
-          "index": 47,
-          "manifest_order": 47,
-          "start": 7543,
-          "end": 9006,
+          "index": 48,
+          "manifest_order": 48,
+          "start": 7557,
+          "end": 9020,
           "count": 1464,
           "target": "DIRECT",
           "slug": "apple-late-recovery",
@@ -712,10 +726,10 @@
           }
         },
         {
-          "index": 48,
-          "manifest_order": 48,
-          "start": 9007,
-          "end": 9099,
+          "index": 49,
+          "manifest_order": 49,
+          "start": 9021,
+          "end": 9113,
           "count": 93,
           "target": "🌏 国内流媒体",
           "slug": "china-media-late-recovery",
@@ -727,10 +741,10 @@
           }
         },
         {
-          "index": 49,
-          "manifest_order": 49,
-          "start": 9100,
-          "end": 9454,
+          "index": 50,
+          "manifest_order": 50,
+          "start": 9114,
+          "end": 9468,
           "count": 355,
           "target": "☁️ 海外云服务",
           "slug": "overseas-cloud",
@@ -741,10 +755,10 @@
           }
         },
         {
-          "index": 50,
-          "manifest_order": 50,
-          "start": 9455,
-          "end": 9617,
+          "index": 51,
+          "manifest_order": 51,
+          "start": 9469,
+          "end": 9631,
           "count": 163,
           "target": "☁️ 国内云服务",
           "slug": "china-cloud",
@@ -755,10 +769,10 @@
           }
         },
         {
-          "index": 51,
-          "manifest_order": 51,
-          "start": 9618,
-          "end": 9665,
+          "index": 52,
+          "manifest_order": 52,
+          "start": 9632,
+          "end": 9679,
           "count": 48,
           "target": "🧩 微软服务",
           "slug": "microsoft",
@@ -768,10 +782,10 @@
           }
         },
         {
-          "index": 52,
-          "manifest_order": 52,
-          "start": 9666,
-          "end": 10098,
+          "index": 53,
+          "manifest_order": 53,
+          "start": 9680,
+          "end": 10112,
           "count": 433,
           "target": "DIRECT",
           "slug": "microsoft-late-recovery",
@@ -782,10 +796,10 @@
           }
         },
         {
-          "index": 53,
-          "manifest_order": 53,
-          "start": 10099,
-          "end": 10135,
+          "index": 54,
+          "manifest_order": 54,
+          "start": 10113,
+          "end": 10149,
           "count": 37,
           "target": "🔎 Google",
           "slug": "google",
@@ -798,10 +812,10 @@
           }
         },
         {
-          "index": 54,
-          "manifest_order": 54,
-          "start": 10136,
-          "end": 10211,
+          "index": 55,
+          "manifest_order": 55,
+          "start": 10150,
+          "end": 10225,
           "count": 76,
           "target": "🛒 海外购物",
           "slug": "overseas-shopping",
@@ -811,10 +825,10 @@
           }
         },
         {
-          "index": 55,
-          "manifest_order": 55,
-          "start": 10212,
-          "end": 10230,
+          "index": 56,
+          "manifest_order": 56,
+          "start": 10226,
+          "end": 10244,
           "count": 19,
           "target": "🪪 身份与资格验证",
           "slug": "identity-verification",
@@ -825,10 +839,10 @@
           }
         },
         {
-          "index": 56,
-          "manifest_order": 56,
-          "start": 10231,
-          "end": 10240,
+          "index": 57,
+          "manifest_order": 57,
+          "start": 10245,
+          "end": 10254,
           "count": 10,
           "target": "🌏 国内网站",
           "slug": "china-direct-curated",
@@ -838,10 +852,10 @@
           }
         },
         {
-          "index": 57,
-          "manifest_order": 57,
-          "start": 10241,
-          "end": 10241,
+          "index": 58,
+          "manifest_order": 58,
+          "start": 10255,
+          "end": 10255,
           "count": 1,
           "target": "DIRECT",
           "slug": "china-geoip-direct",
@@ -851,10 +865,10 @@
           }
         },
         {
-          "index": 58,
-          "manifest_order": 58,
-          "start": 10242,
-          "end": 10242,
+          "index": 59,
+          "manifest_order": 59,
+          "start": 10256,
+          "end": 10256,
           "count": 1,
           "target": "🐟 漏网之鱼",
           "slug": "final",
@@ -867,10 +881,10 @@
     },
     "lite": {
       "summary": {
-        "proxy_group_count": 10,
-        "ruleset_count": 57,
-        "segment_count": 58,
-        "rule_count": 10242,
+        "proxy_group_count": 11,
+        "ruleset_count": 58,
+        "segment_count": 59,
+        "rule_count": 10256,
         "destination_ip_rule_count": 207
       },
       "quality": {
@@ -999,22 +1013,36 @@
           "index": 8,
           "manifest_order": 8,
           "start": 751,
-          "end": 825,
-          "count": 75,
-          "target": "🧲 海外 AI",
-          "slug": "google-ai",
+          "end": 762,
+          "count": 12,
+          "target": "📦 AI 下载",
+          "slug": "ai-download",
           "scope": "both",
           "rule_types": {
-            "DOMAIN": 11,
-            "DOMAIN-SUFFIX": 63,
-            "DOMAIN-KEYWORD": 1
+            "DOMAIN": 10,
+            "DOMAIN-SUFFIX": 2
           }
         },
         {
           "index": 9,
           "manifest_order": 9,
-          "start": 826,
-          "end": 853,
+          "start": 763,
+          "end": 839,
+          "count": 77,
+          "target": "🧲 海外 AI",
+          "slug": "google-ai",
+          "scope": "both",
+          "rule_types": {
+            "DOMAIN": 11,
+            "DOMAIN-SUFFIX": 65,
+            "DOMAIN-KEYWORD": 1
+          }
+        },
+        {
+          "index": 10,
+          "manifest_order": 10,
+          "start": 840,
+          "end": 867,
           "count": 28,
           "target": "🚀 国外服务",
           "slug": "discord",
@@ -1024,10 +1052,10 @@
           }
         },
         {
-          "index": 10,
-          "manifest_order": 10,
-          "start": 854,
-          "end": 927,
+          "index": 11,
+          "manifest_order": 11,
+          "start": 868,
+          "end": 941,
           "count": 74,
           "target": "🚀 国外服务",
           "slug": "instagram",
@@ -1037,10 +1065,10 @@
           }
         },
         {
-          "index": 11,
-          "manifest_order": 11,
-          "start": 928,
-          "end": 947,
+          "index": 12,
+          "manifest_order": 12,
+          "start": 942,
+          "end": 961,
           "count": 20,
           "target": "🌏 国内网站",
           "slug": "mail",
@@ -1051,10 +1079,10 @@
           }
         },
         {
-          "index": 12,
-          "manifest_order": 12,
-          "start": 948,
-          "end": 998,
+          "index": 13,
+          "manifest_order": 13,
+          "start": 962,
+          "end": 1012,
           "count": 51,
           "target": "🚀 国外服务",
           "slug": "line",
@@ -1066,10 +1094,10 @@
           }
         },
         {
-          "index": 13,
-          "manifest_order": 13,
-          "start": 999,
-          "end": 1042,
+          "index": 14,
+          "manifest_order": 14,
+          "start": 1013,
+          "end": 1056,
           "count": 44,
           "target": "🚀 国外服务",
           "slug": "finance",
@@ -1079,10 +1107,10 @@
           }
         },
         {
-          "index": 14,
-          "manifest_order": 14,
-          "start": 1043,
-          "end": 1102,
+          "index": 15,
+          "manifest_order": 15,
+          "start": 1057,
+          "end": 1116,
           "count": 60,
           "target": "🚀 国外服务",
           "slug": "whatsapp",
@@ -1097,10 +1125,10 @@
           }
         },
         {
-          "index": 15,
-          "manifest_order": 15,
-          "start": 1103,
-          "end": 1156,
+          "index": 16,
+          "manifest_order": 16,
+          "start": 1117,
+          "end": 1170,
           "count": 54,
           "target": "🚀 国外服务",
           "slug": "social-platforms",
@@ -1111,10 +1139,10 @@
           }
         },
         {
-          "index": 16,
-          "manifest_order": 16,
-          "start": 1157,
-          "end": 1357,
+          "index": 17,
+          "manifest_order": 17,
+          "start": 1171,
+          "end": 1371,
           "count": 201,
           "target": "🚀 国外服务",
           "slug": "developer-platforms",
@@ -1125,10 +1153,10 @@
           }
         },
         {
-          "index": 17,
-          "manifest_order": 17,
-          "start": 1358,
-          "end": 1392,
+          "index": 18,
+          "manifest_order": 18,
+          "start": 1372,
+          "end": 1406,
           "count": 35,
           "target": "🚀 国外服务",
           "slug": "adobe",
@@ -1139,10 +1167,10 @@
           }
         },
         {
-          "index": 18,
-          "manifest_order": 18,
-          "start": 1393,
-          "end": 1484,
+          "index": 19,
+          "manifest_order": 19,
+          "start": 1407,
+          "end": 1498,
           "count": 92,
           "target": "🎮 游戏下载",
           "slug": "game-download",
@@ -1153,10 +1181,10 @@
           }
         },
         {
-          "index": 19,
-          "manifest_order": 19,
-          "start": 1485,
-          "end": 1557,
+          "index": 20,
+          "manifest_order": 20,
+          "start": 1499,
+          "end": 1571,
           "count": 73,
           "target": "🎮 游戏平台",
           "slug": "game-platform",
@@ -1168,10 +1196,10 @@
           }
         },
         {
-          "index": 20,
-          "manifest_order": 20,
-          "start": 1558,
-          "end": 1604,
+          "index": 21,
+          "manifest_order": 21,
+          "start": 1572,
+          "end": 1618,
           "count": 47,
           "target": "🔞 NSFW",
           "slug": "nsfw",
@@ -1181,10 +1209,10 @@
           }
         },
         {
-          "index": 21,
-          "manifest_order": 21,
-          "start": 1605,
-          "end": 1631,
+          "index": 22,
+          "manifest_order": 22,
+          "start": 1619,
+          "end": 1645,
           "count": 27,
           "target": "🎬 流媒体",
           "slug": "media-korea",
@@ -1195,10 +1223,10 @@
           }
         },
         {
-          "index": 22,
-          "manifest_order": 22,
-          "start": 1632,
-          "end": 1643,
+          "index": 23,
+          "manifest_order": 23,
+          "start": 1646,
+          "end": 1657,
           "count": 12,
           "target": "🎬 流媒体",
           "slug": "media-taiwan",
@@ -1209,10 +1237,10 @@
           }
         },
         {
-          "index": 23,
-          "manifest_order": 23,
-          "start": 1644,
-          "end": 1668,
+          "index": 24,
+          "manifest_order": 24,
+          "start": 1658,
+          "end": 1682,
           "count": 25,
           "target": "🎬 流媒体",
           "slug": "prime-video",
@@ -1225,10 +1253,10 @@
           }
         },
         {
-          "index": 24,
-          "manifest_order": 24,
-          "start": 1669,
-          "end": 1700,
+          "index": 25,
+          "manifest_order": 25,
+          "start": 1683,
+          "end": 1714,
           "count": 32,
           "target": "🎬 流媒体",
           "slug": "viutv",
@@ -1241,10 +1269,10 @@
           }
         },
         {
-          "index": 25,
-          "manifest_order": 25,
-          "start": 1701,
-          "end": 1726,
+          "index": 26,
+          "manifest_order": 26,
+          "start": 1715,
+          "end": 1740,
           "count": 26,
           "target": "🎬 流媒体",
           "slug": "media-japan",
@@ -1255,10 +1283,10 @@
           }
         },
         {
-          "index": 26,
-          "manifest_order": 26,
-          "start": 1727,
-          "end": 1743,
+          "index": 27,
+          "manifest_order": 27,
+          "start": 1741,
+          "end": 1757,
           "count": 17,
           "target": "🎬 流媒体",
           "slug": "youtube",
@@ -1268,10 +1296,10 @@
           }
         },
         {
-          "index": 27,
-          "manifest_order": 27,
-          "start": 1744,
-          "end": 1747,
+          "index": 28,
+          "manifest_order": 28,
+          "start": 1758,
+          "end": 1761,
           "count": 4,
           "target": "🎬 流媒体",
           "slug": "tidal",
@@ -1281,10 +1309,10 @@
           }
         },
         {
-          "index": 28,
-          "manifest_order": 28,
-          "start": 1748,
-          "end": 1909,
+          "index": 29,
+          "manifest_order": 29,
+          "start": 1762,
+          "end": 1923,
           "count": 162,
           "target": "🎬 流媒体",
           "slug": "disney-plus",
@@ -1295,10 +1323,10 @@
           }
         },
         {
-          "index": 29,
-          "manifest_order": 29,
-          "start": 1910,
-          "end": 1951,
+          "index": 30,
+          "manifest_order": 30,
+          "start": 1924,
+          "end": 1965,
           "count": 42,
           "target": "🎬 流媒体",
           "slug": "hbo-go",
@@ -1311,10 +1339,10 @@
           }
         },
         {
-          "index": 30,
-          "manifest_order": 30,
-          "start": 1952,
-          "end": 1966,
+          "index": 31,
+          "manifest_order": 31,
+          "start": 1966,
+          "end": 1980,
           "count": 15,
           "target": "🎬 流媒体",
           "slug": "dazn",
@@ -1325,10 +1353,10 @@
           }
         },
         {
-          "index": 31,
-          "manifest_order": 31,
-          "start": 1967,
-          "end": 1974,
+          "index": 32,
+          "manifest_order": 32,
+          "start": 1981,
+          "end": 1988,
           "count": 8,
           "target": "🎬 流媒体",
           "slug": "apple-tv-plus",
@@ -1340,10 +1368,10 @@
           }
         },
         {
-          "index": 32,
-          "manifest_order": 32,
-          "start": 1975,
-          "end": 1981,
+          "index": 33,
+          "manifest_order": 33,
+          "start": 1989,
+          "end": 1995,
           "count": 7,
           "target": "🎬 流媒体",
           "slug": "bilibili-sea",
@@ -1355,10 +1383,10 @@
           }
         },
         {
-          "index": 33,
-          "manifest_order": 33,
-          "start": 1982,
-          "end": 1996,
+          "index": 34,
+          "manifest_order": 34,
+          "start": 1996,
+          "end": 2010,
           "count": 15,
           "target": "🌏 国内网站",
           "slug": "bilibili-hmt",
@@ -1369,10 +1397,10 @@
           }
         },
         {
-          "index": 34,
-          "manifest_order": 34,
-          "start": 1997,
-          "end": 2016,
+          "index": 35,
+          "manifest_order": 35,
+          "start": 2011,
+          "end": 2030,
           "count": 20,
           "target": "🌏 国内网站",
           "slug": "iqiyi",
@@ -1383,10 +1411,10 @@
           }
         },
         {
-          "index": 35,
-          "manifest_order": 35,
-          "start": 2017,
-          "end": 2071,
+          "index": 36,
+          "manifest_order": 36,
+          "start": 2031,
+          "end": 2085,
           "count": 55,
           "target": "🎬 流媒体",
           "slug": "spotify",
@@ -1398,10 +1426,10 @@
           }
         },
         {
-          "index": 36,
-          "manifest_order": 36,
-          "start": 2072,
-          "end": 2283,
+          "index": 37,
+          "manifest_order": 37,
+          "start": 2086,
+          "end": 2297,
           "count": 212,
           "target": "🌏 国内网站",
           "slug": "china-media",
@@ -1412,10 +1440,10 @@
           }
         },
         {
-          "index": 37,
-          "manifest_order": 37,
-          "start": 2284,
-          "end": 2306,
+          "index": 38,
+          "manifest_order": 38,
+          "start": 2298,
+          "end": 2320,
           "count": 23,
           "target": "🎬 流媒体",
           "slug": "tiktok",
@@ -1428,10 +1456,10 @@
           }
         },
         {
-          "index": 38,
-          "manifest_order": 38,
-          "start": 2307,
-          "end": 2359,
+          "index": 39,
+          "manifest_order": 39,
+          "start": 2321,
+          "end": 2373,
           "count": 53,
           "target": "🎬 流媒体",
           "slug": "netflix",
@@ -1446,10 +1474,10 @@
           }
         },
         {
-          "index": 39,
-          "manifest_order": 39,
-          "start": 2360,
-          "end": 2440,
+          "index": 40,
+          "manifest_order": 40,
+          "start": 2374,
+          "end": 2454,
           "count": 81,
           "target": "🚀 国外服务",
           "slug": "cloud-storage",
@@ -1461,10 +1489,10 @@
           }
         },
         {
-          "index": 40,
-          "manifest_order": 40,
-          "start": 2441,
-          "end": 2480,
+          "index": 41,
+          "manifest_order": 41,
+          "start": 2455,
+          "end": 2494,
           "count": 40,
           "target": "🚀 国外服务",
           "slug": "apple",
@@ -1477,10 +1505,10 @@
           }
         },
         {
-          "index": 41,
-          "manifest_order": 41,
-          "start": 2481,
-          "end": 2535,
+          "index": 42,
+          "manifest_order": 42,
+          "start": 2495,
+          "end": 2549,
           "count": 55,
           "target": "🎬 流媒体",
           "slug": "us-media",
@@ -1490,10 +1518,10 @@
           }
         },
         {
-          "index": 42,
-          "manifest_order": 42,
-          "start": 2536,
-          "end": 2565,
+          "index": 43,
+          "manifest_order": 43,
+          "start": 2550,
+          "end": 2579,
           "count": 30,
           "target": "🚀 国外服务",
           "slug": "global-media",
@@ -1503,10 +1531,10 @@
           }
         },
         {
-          "index": 43,
-          "manifest_order": 43,
-          "start": 2566,
-          "end": 6849,
+          "index": 44,
+          "manifest_order": 44,
+          "start": 2580,
+          "end": 6863,
           "count": 4284,
           "target": "🌏 国内网站",
           "slug": "china-web",
@@ -1518,10 +1546,10 @@
           }
         },
         {
-          "index": 44,
-          "manifest_order": 44,
-          "start": 6850,
-          "end": 7398,
+          "index": 45,
+          "manifest_order": 45,
+          "start": 6864,
+          "end": 7412,
           "count": 549,
           "target": "🎮 游戏平台",
           "slug": "game-platform-late-recovery",
@@ -1533,10 +1561,10 @@
           }
         },
         {
-          "index": 45,
-          "manifest_order": 45,
-          "start": 7399,
-          "end": 7506,
+          "index": 46,
+          "manifest_order": 46,
+          "start": 7413,
+          "end": 7520,
           "count": 108,
           "target": "🌏 国内网站",
           "slug": "bilibili-hmt-late-recovery",
@@ -1548,10 +1576,10 @@
           }
         },
         {
-          "index": 46,
-          "manifest_order": 46,
-          "start": 7507,
-          "end": 7542,
+          "index": 47,
+          "manifest_order": 47,
+          "start": 7521,
+          "end": 7556,
           "count": 36,
           "target": "🌏 国内网站",
           "slug": "iqiyi-late-recovery",
@@ -1562,10 +1590,10 @@
           }
         },
         {
-          "index": 47,
-          "manifest_order": 47,
-          "start": 7543,
-          "end": 9006,
+          "index": 48,
+          "manifest_order": 48,
+          "start": 7557,
+          "end": 9020,
           "count": 1464,
           "target": "DIRECT",
           "slug": "apple-late-recovery",
@@ -1576,10 +1604,10 @@
           }
         },
         {
-          "index": 48,
-          "manifest_order": 48,
-          "start": 9007,
-          "end": 9099,
+          "index": 49,
+          "manifest_order": 49,
+          "start": 9021,
+          "end": 9113,
           "count": 93,
           "target": "🌏 国内网站",
           "slug": "china-media-late-recovery",
@@ -1591,10 +1619,10 @@
           }
         },
         {
-          "index": 49,
-          "manifest_order": 49,
-          "start": 9100,
-          "end": 9454,
+          "index": 50,
+          "manifest_order": 50,
+          "start": 9114,
+          "end": 9468,
           "count": 355,
           "target": "🚀 国外服务",
           "slug": "overseas-cloud",
@@ -1605,10 +1633,10 @@
           }
         },
         {
-          "index": 50,
-          "manifest_order": 50,
-          "start": 9455,
-          "end": 9617,
+          "index": 51,
+          "manifest_order": 51,
+          "start": 9469,
+          "end": 9631,
           "count": 163,
           "target": "🌏 国内网站",
           "slug": "china-cloud",
@@ -1619,10 +1647,10 @@
           }
         },
         {
-          "index": 51,
-          "manifest_order": 51,
-          "start": 9618,
-          "end": 9665,
+          "index": 52,
+          "manifest_order": 52,
+          "start": 9632,
+          "end": 9679,
           "count": 48,
           "target": "🚀 国外服务",
           "slug": "microsoft",
@@ -1632,10 +1660,10 @@
           }
         },
         {
-          "index": 52,
-          "manifest_order": 52,
-          "start": 9666,
-          "end": 10098,
+          "index": 53,
+          "manifest_order": 53,
+          "start": 9680,
+          "end": 10112,
           "count": 433,
           "target": "DIRECT",
           "slug": "microsoft-late-recovery",
@@ -1646,10 +1674,10 @@
           }
         },
         {
-          "index": 53,
-          "manifest_order": 53,
-          "start": 10099,
-          "end": 10135,
+          "index": 54,
+          "manifest_order": 54,
+          "start": 10113,
+          "end": 10149,
           "count": 37,
           "target": "🚀 国外服务",
           "slug": "google",
@@ -1662,10 +1690,10 @@
           }
         },
         {
-          "index": 54,
-          "manifest_order": 54,
-          "start": 10136,
-          "end": 10211,
+          "index": 55,
+          "manifest_order": 55,
+          "start": 10150,
+          "end": 10225,
           "count": 76,
           "target": "🚀 国外服务",
           "slug": "overseas-shopping",
@@ -1675,10 +1703,10 @@
           }
         },
         {
-          "index": 55,
-          "manifest_order": 55,
-          "start": 10212,
-          "end": 10230,
+          "index": 56,
+          "manifest_order": 56,
+          "start": 10226,
+          "end": 10244,
           "count": 19,
           "target": "🚀 国外服务",
           "slug": "identity-verification",
@@ -1689,10 +1717,10 @@
           }
         },
         {
-          "index": 56,
-          "manifest_order": 56,
-          "start": 10231,
-          "end": 10240,
+          "index": 57,
+          "manifest_order": 57,
+          "start": 10245,
+          "end": 10254,
           "count": 10,
           "target": "🌏 国内网站",
           "slug": "china-direct-curated",
@@ -1702,10 +1730,10 @@
           }
         },
         {
-          "index": 57,
-          "manifest_order": 57,
-          "start": 10241,
-          "end": 10241,
+          "index": 58,
+          "manifest_order": 58,
+          "start": 10255,
+          "end": 10255,
           "count": 1,
           "target": "DIRECT",
           "slug": "china-geoip-direct",
@@ -1715,10 +1743,10 @@
           }
         },
         {
-          "index": 58,
-          "manifest_order": 58,
-          "start": 10242,
-          "end": 10242,
+          "index": 59,
+          "manifest_order": 59,
+          "start": 10256,
+          "end": 10256,
           "count": 1,
           "target": "🐟 漏网之鱼",
           "slug": "final",

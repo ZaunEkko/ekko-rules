@@ -1446,6 +1446,7 @@ Ruleset 地址前缀：`{rules_base}`。
 
 - `🛑 广告拦截` 使用固定版本锚定域名规则并默认 `REJECT`，仍可手动改为节点或 `DIRECT`；
 - OpenAI、Claude 独立，Gemini、Grok、Microsoft AI、Cursor、Figma 及 Kimi、Z.ai、Qwen、MiniMax 国际站等归入海外 AI；DeepSeek、小红书和国产 AI 大陆站进入默认直连的国内网站；
+- `📦 AI 下载` 在两版中均默认跟随 `♻️ 手动切换`，可为 ComfyUI 环境包、PyTorch 安装包、Hugging Face 和 Civitai 的专用文件主机单独选节点。三个 AI 平台的主站和 API 仍走 `🧲 海外 AI`。
 - YouTube、Netflix、Disney+、Apple TV+、HBO GO/MAX、Prime Video、DAZN 等重点流媒体单独处理；HBO GO 与 Max 共用一组，DAZN 保持独立；
 - 美国长尾统一归入 `🎬 美国流媒体`，港澳台、B站港澳台、东南亚、日本、韩国、`🎬 爱奇艺国际` 和国内流媒体分别处理；
 - 游戏平台与游戏下载分开；社交、聊天、Discord 和邮件分别处理；
@@ -1517,6 +1518,7 @@ Ruleset URL prefix: `{rules_base}`.
 
 - `🛑 广告拦截` uses pinned anchored domain rules and defaults to `REJECT`, while remaining manually switchable to a node or `DIRECT`;
 - OpenAI and Claude are independent; Gemini, Grok, Microsoft AI, Cursor, Figma, and international Kimi, Z.ai, Qwen, and MiniMax sites use Overseas AI; DeepSeek, Xiaohongshu, and mainland Chinese AI sites use the default-direct mainland group;
+- Both builds offer `📦 AI 下载` for ComfyUI environments, PyTorch packages, and dedicated Hugging Face and Civitai file hosts. It follows `♻️ 手动切换` by default. Comfy, Hugging Face, and Civitai sites and APIs use `🧲 海外 AI`.
 - YouTube, Netflix, Disney+, Apple TV+, HBO GO/MAX, Prime Video, and DAZN are handled separately; HBO GO and Max share one group, while DAZN remains independent;
 - US long-tail services use `🎬 美国流媒体`; HMT, Bilibili HMT, Southeast Asia, Japan, Korea, `🎬 爱奇艺国际`, and mainland media are handled separately;
 - game platforms are separate from game downloads; social, messaging, Discord, and email are separated;

@@ -115,13 +115,13 @@ https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-pr
 
 规则本身是公开的，也可以在任何支持自定义远程配置的 Subconverter 前端里使用：「生成类型」选 `Clash`，「远程配置」填下面两条之一。
 
-完整版，45 个策略组：
+完整版，46 个策略组：
 
 ```text
 https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-profile/config/ekko-rules.ini
 ```
 
-精简版，10 个策略组，分流行为与完整版完全一致：
+精简版，11 个策略组，分流行为与完整版完全一致：
 
 ```text
 https://raw.githubusercontent.com/ZaunEkko/ekko-rules/main/generated/reversed-profile/config/ekko-rules-lite.ini
@@ -142,6 +142,7 @@ Ekko Rules 主要面向需要单独选择节点或地区的场景：
 
 - **广告拦截**：`🛑 广告拦截` 使用固定版本、锚定域名规则并默认 `REJECT`；仍可手动改为节点或 `DIRECT`；
 - **AI 与设计工具分流**：OpenAI、Claude 独立分组。Claude 组覆盖主站、MCP 应用沙盒、开发站点、页面托管和官方跳转域名。Gemini、Grok、Microsoft AI、Cursor、Hugging Face、Perplexity、Poe、OpenRouter、Mistral、Groq、Figma，以及 Kimi、Z.ai、Qwen、MiniMax 等国际站统一归入 `🧲 海外 AI`；官方海外生成平台也归入这一组，包括 Suno、Udio、AIVA、Stable Audio 等音乐/语音工具，Runway、Pika、Luma 等视频工具，Midjourney、Ideogram、Leonardo、Recraft 等图像设计工具与 Meshy 3D；只收录已核实的产品域名，不兜底共用 CDN 或所有 `.ai` 域名。DeepSeek、小红书，以及 Seko、可灵、Vidu、即梦、海螺、LiblibAI、RunningHub、吐司、MOKI、蝉镜等国产 AI 大陆站进入默认直连的 `🌏 国内网站`；
+- **📦 AI 下载** 在完整版和精简版都可单独选节点，默认跟随 `♻️ 手动切换`，也可选 `DIRECT`。它优先匹配 ComfyUI 桌面环境包、PyTorch 安装包、Hugging Face 文件分发和 Civitai 模型存储主机。ComfyUI、Hugging Face 和 Civitai 的主站与 API 走 `🧲 海外 AI`。规则按主机名匹配，同一主机上的不同路径共用一个策略。已有配置需要更新完整订阅或模板才能显示新组。
 - **主流流媒体**：YouTube、Netflix、Disney+、Apple TV+、`🎬 HBO GO/MAX`、Prime Video、DAZN、TikTok 等重点服务单独处理；HBO GO 与 Max 共用一组，DAZN 保持独立；
 - **区域媒体**：美国长尾统一归入 `🎬 美国流媒体`，港澳台、B站港澳台、东南亚、日本、韩国、爱奇艺和国内流媒体分别处理；已核验的量子、非凡、暴风、索尼、百度、闪电、火狐、速博、红牛、最大、iKun 等第三方视频接口及其专用播放域名进入默认直连的 `🌏 国内流媒体`，避免播放流量落入代理兜底；
 - **游戏分流**：中国大陆游戏平台、登录、社区和语音进入默认直连的 `🌏 国内网站`，专用下载端点进入默认直连的 `🎮 游戏下载`；`🎮 游戏平台` 仅承载海外平台并默认使用 `♻️ 手动切换`；
@@ -159,16 +160,16 @@ Ekko Rules 主要面向需要单独选择节点或地区的场景：
 
 `🛑 广告拦截` 与 `🔞 NSFW` 默认选择 `REJECT`；所有策略组均可由用户自行切换，不启用自动测速。若广告拦截影响个别应用的登录、播放、购买、通知或遥测，可临时把 `🛑 广告拦截` 改为 `DIRECT` 或其他策略。
 
-## 精简版：同样的分流，10 个策略组
+## 精简版：同样的分流，11 个策略组
 
-45 个策略组是为了能分别挑节点。用不到这种粒度的人，面对的就是一屏需要逐个确认的下拉框。精简版把这些合并掉：
+46 个策略组是为了能分别挑节点。用不到这种粒度的人，面对的就是一屏需要逐个确认的下拉框。精简版把这些合并掉：
 
 | | 完整版 | 精简版 |
 |---|---|---|
-| 策略组 | 45 | 10 |
-| 分流规则 | 58 段 | 同样 58 段 |
+| 策略组 | 46 | 11 |
+| 分流规则 | 59 段 | 同样 59 段 |
 
-保留下来的 10 个是 `♻️ 手动切换`、`🌏 国内网站`、`🎬 流媒体`、`🧲 海外 AI`、`🎮 游戏平台`、`🎮 游戏下载`、`🚀 国外服务`、`🛑 广告拦截`、`🔞 NSFW` 和 `🐟 漏网之鱼`。
+保留下来的 11 个是 `♻️ 手动切换`、`🌏 国内网站`、`🎬 流媒体`、`🧲 海外 AI`、`📦 AI 下载`、`🎮 游戏平台`、`🎮 游戏下载`、`🚀 国外服务`、`🛑 广告拦截`、`🔞 NSFW` 和 `🐟 漏网之鱼`。
 
 **行为没有变。** 精简不是删规则，而是把完整版的细分策略改指到合并后的策略组：原先各自成组、默认都走代理的那些——OpenAI、Claude、Adobe、各家流媒体、社交、开发服务、海外云、海外购物等——统一进 `🚀 国外服务` 或 `🎬 流媒体`；原先默认直连的国内分组统一进 `🌏 国内网站`。每一条规则该直连的仍然直连、该代理的仍然代理，命中顺序一条没动；测试会逐段比对两套产品的最终动作。
 
