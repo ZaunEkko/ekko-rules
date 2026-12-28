@@ -1,5 +1,5 @@
 schema_version: 1
-reviewed_on: 2026-12-25
+reviewed_on: 2026-12-28
 purpose: Non-generating review queue for historical, uncertain, legacy, brand-defense, personal/community, or relocation evidence. Entries never change generated routing by themselves; phase_2_candidate records are historical labels, not current products.
 allowed_statuses:
 - observe
@@ -10,6 +10,20 @@ allowed_statuses:
 - candidate-move
 - accepted
 items:
+- id: mainland-proxy-failures
+  status: accepted
+  scope: china-web
+  summary: Route CaiMoGu and other mainland sites with reproducible proxy failures through the existing mainland website group.
+  evidence:
+  - docs/evidence/mainland-proxy-failures-2026-12-28.json
+  - docs/CHANGES.md#er-099--route-mainland-sites-with-proxy-failures
+  - sources/rules/china-web.list
+  first_observed: '2026-12-28'
+  last_verified: '2026-12-28'
+  phase_2_candidate: none
+  recommended_action: keep
+  current_product: standard
+  resolution: ER-099 adds 18 service suffixes and 34 exact hosts. Both builds now match these requests before GEOIP even when the destination IP is unknown. International sites and shared infrastructure retain their previous routes.
 - id: ai-download
   status: accepted
   scope: ai-download, google-ai

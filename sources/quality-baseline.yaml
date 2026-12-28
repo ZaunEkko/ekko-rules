@@ -1,6 +1,6 @@
 schema_version: 1
 phase: public-single-product
-measured_on: '2026-12-25'
+measured_on: '2026-12-28'
 products:
   core:
     scope:
@@ -8,8 +8,8 @@ products:
       rule_segments: 58
       terminal_segments: 1
       proxy_groups: 46
-      rules_in_files: 10255
-      rules_with_terminal: 10256
+      rules_in_files: 10307
+      rules_with_terminal: 10308
       destination_ip_rules: 207
       destination_ip_rules_without_no_resolve: 0
     first_match_unreachable:
@@ -31,8 +31,8 @@ products:
       rule_segments: 58
       terminal_segments: 1
       proxy_groups: 11
-      rules_in_files: 10255
-      rules_with_terminal: 10256
+      rules_in_files: 10307
+      rules_with_terminal: 10308
       destination_ip_rules: 207
       destination_ip_rules_without_no_resolve: 0
     first_match_unreachable:
