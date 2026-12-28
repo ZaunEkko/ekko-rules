@@ -13,6 +13,7 @@ from unittest import mock
 from collections import Counter
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -38,6 +39,7 @@ CN_SUFFIX_REVIEW = EVIDENCE / "cn-suffix-fallback-2026-10-16.json"
 ONLINEER_REVIEW = EVIDENCE / "onlineer-mainland-service-2026-11-04.json"
 MANJUU_REVIEW = EVIDENCE / "manjuu-mainland-game-service-2026-11-26.json"
 MAINLAND_SERVICE_HOSTS = EVIDENCE / "mainland-service-hosts-2026-12-13.json"
+MAINLAND_PROXY_FAILURES = EVIDENCE / "mainland-proxy-failures-2026-12-28.json"
 ADS_TXT_EVIDENCE = EVIDENCE / "ads-txt-2026-09-19.json"
 GENERATED = ROOT / "generated" / "reversed-profile"
 PHASE_3_BEFORE = ROOT / "tests" / "fixtures" / "phase-3-before.json"
@@ -3118,12 +3120,13 @@ class MainlandEvidenceContractTests(unittest.TestCase):
         )
         # An exact host review must never authorize a suffix or another policy.
         reviewed_rules = set()
-        for record in json.loads(MAINLAND_SERVICE_HOSTS.read_text(encoding="utf-8"))["records"]:
-            slug, rule = record["slug"], record["rule"]
-            self.assertTrue(record["sources"])
-            self.assertTrue(record["observation"])
-            self.assertIn(rule, self.sources.rules[slug])
-            reviewed_rules.add((slug, rule))
+        for review in (MAINLAND_SERVICE_HOSTS, MAINLAND_PROXY_FAILURES):
+            for record in json.loads(review.read_text(encoding="utf-8"))["records"]:
+                slug, rule = record["slug"], record["rule"]
+                self.assertTrue(record["sources"])
+                self.assertTrue(record["observation"])
+                self.assertIn(rule, self.sources.rules[slug])
+                reviewed_rules.add((slug, rule))
         # The approved .cn policy is not a claim of measured mainland hosting.
         fallback = suffix_review["fallback"]
         self.assertEqual(fallback["slug"], "china-direct-curated")
@@ -3484,6 +3487,47 @@ class LiteProductTests(unittest.TestCase):
                         "rule": "DOMAIN-SUFFIX,cn",
                     },
                 )
+
+    def test_mainland_sites_with_proxy_failures_match_before_geoip(self) -> None:
+        records = json.loads(MAINLAND_PROXY_FAILURES.read_text(encoding="utf-8"))["records"]
+        for product in PRODUCTS:
+            for record in records:
+                for url in record["sources"]:
+                    domain = urlsplit(url).hostname
+                    with self.subTest(product=product, domain=domain):
+                        verdict = first_match(self.sources, product=product, domain=domain)
+                        self.assertEqual(
+                            verdict,
+                            {"slug": "china-web", "target": "🌏 国内网站", "rule": record["rule"]},
+                        )
+                        self.assertEqual(self.effective_action(verdict["target"]), "DIRECT")
+
+    def test_mainland_community_and_service_boundaries(self) -> None:
+        for product in PRODUCTS:
+            for suffix, host in (
+                ("caimogu.cc", "img.caimogu.cc"),
+                ("caimogu.cc", "resource.caimogu.cc"),
+                ("caimogu.cc", "map-resource2.caimogu.cc"),
+                ("zjks.com", "gwy.zjks.com"),
+                ("fenbi.com", "zhejiang.fenbi.com"),
+                ("cqvip.com", "school.cqvip.com"),
+                ("ky-express.com", "api.ky-express.com"),
+            ):
+                with self.subTest(product=product, domain=host):
+                    self.assertEqual(
+                        first_match(self.sources, product=product, domain=host),
+                        {"slug": "china-web", "target": "🌏 国内网站", "rule": f"DOMAIN-SUFFIX,{suffix}"},
+                    )
+            for host in (
+                "www.caimogu.org", "notcaimogu.cc", "caimogu.cc.example",
+                "www.nexusmods.com", "image.gcores.com", "cdnstatic.gamekee.com",
+                "global.yeepay.com", "global.allinpay.com", "global.lakala.com",
+                "global.pkulaw.com", "other.www.91160.com", "123957.com",
+            ):
+                with self.subTest(product=product, domain=host):
+                    self.assertEqual(
+                        first_match(self.sources, product=product, domain=host)["slug"], "final"
+                    )
 
     def test_mainland_file_media_and_game_hosts_in_both_products(self) -> None:
         for product in PRODUCTS:
