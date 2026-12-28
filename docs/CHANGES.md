@@ -2396,3 +2396,27 @@ complete subscription or template to pick up the new group.
 
 There are 58 rule files, 59 segments including FINAL, and 10,255 file rules
 (10,256 with FINAL). Full and lite now have 46 and 11 groups respectively.
+
+## ER-099 — Route mainland sites with proxy failures
+
+**Date** 2026-12-28
+
+Both builds sent the [52 reviewed hostnames](evidence/mainland-proxy-failures-2026-12-28.json)
+to MATCH when the destination IP was unknown. Each failed a TLS handshake
+through the tested proxy on at least two attempts. With the same hostname
+and a mainland address, 45 returned HTTP 200 and seven returned redirects.
+These observations apply to the tested routes. They do not establish that
+each site blocks all overseas users.
+
+The new `china-web` rules use the existing `🌏 国内网站` group with `DIRECT`
+first. They cover game communities, public tenders, exams, appointments,
+invoicing, payments, insurance, travel, logistics, ticketing and storage.
+
+- The 18 service suffixes include `caimogu.cc` for the community, login,
+  mods, maps and assets. The separate `caimogu.org` site keeps its route.
+- The 34 exact hosts include selected payment and 123pan entry points.
+  The international payment sites and `statics.123957.com` remain outside
+  these rules. The latter failed TLS over both paths.
+
+The corpus now has 10,307 file rules and 10,308 including FINAL. Group
+defaults, segment order, IP rules and the late `.cn` fallback are unchanged.

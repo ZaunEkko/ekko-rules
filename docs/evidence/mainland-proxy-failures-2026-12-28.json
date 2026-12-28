@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-28",
+  "method": "For each record, request the first public URL through the current local proxy and separately with the same HTTPS hostname and a mainland DNS answer pinned for that request. On at least two paired attempts per record, the proxy path failed the TLS handshake (curl error 35) and the pinned address served the reported HTTP status. Both builds previously selected FINAL with only the hostname.",
+  "address_source": "scripts/mainland_hosting_probe.py using DNS with a mainland client subnet and APNIC CN delegations. APNIC RDAP places 8.141.29.56 and 8.147.223.51 in the CN registration 8.128.0.0-8.159.255.255. Sample addresses are observations only.",
+  "runtime_check": {
+    "engine": "Mihomo Meta v1.19.35",
+    "provider": "generated/reversed-profile/Providers/Ruleset/china-web.yaml",
+    "setup": "An isolated instance loaded the generated provider with DIRECT first and a rejecting fallback. Live requests used AliDNS over HTTPS, no pinned IPs and the same browser user agent as the paired checks.",
+    "result": "All 52 entry hosts matched china-web and used DIRECT. There were 45 HTTP 200 responses and seven redirects. The first www.baofu.com transfer timed out after receiving headers and completed on retry with compression and a longer timeout.",
+    "notes": "A separate check of www.zjks.com with the default curl user agent returned HTTP 403. The browser user agent returned HTTP 200. A local test backend verified 68 matching names and 13 exclusions."
+  },
+  "limits": "The comparison identifies a routing problem on the tested path. It does not establish a universal IP restriction. No sign-in, transaction or file transfer was tested. A suffix also covers related subdomains beyond the tested URL.",
+  "excluded": {
+    "www.caimogu.org": "Separate global site.",
+    "www.zxxk.com": "HTTP 200 returned a browser challenge.",
+    "www.chinalawinfo.com": "HTTP 200 returned a browser challenge.",
+    "www.hnair.com": "The pinned address returned a verification page while the proxy path served the homepage.",
+    "statics.123957.com": "The favicon request failed TLS on both paths."
+  },
+  "records": [
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,caimogu.cc",
+      "sources": [
+        "https://www.caimogu.cc/",
+        "https://www.caimogu.cc/login.html",
+        "https://mod.caimogu.cc/",
+        "https://map.caimogu.cc/"
+      ],
+      "sample_ipv4": "47.103.57.5",
+      "direct_status": 200,
+      "observation": "CaiMoGu links its login page, mod and map sites, images and scripts under caimogu.cc. Its global site uses caimogu.org."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.91160.com",
+      "sources": [
+        "https://www.91160.com/"
+      ],
+      "sample_ipv4": "36.158.231.76",
+      "direct_status": 200,
+      "observation": "Health 160 appointment portal. The mobile host returned HTTP 521, so only the verified web entry is included."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.nuonuo.com",
+      "sources": [
+        "https://www.nuonuo.com/"
+      ],
+      "sample_ipv4": "115.231.99.114",
+      "direct_status": 200,
+      "observation": "Nuonuo electronic invoicing and tax services."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.baiwang.com",
+      "sources": [
+        "https://www.baiwang.com/"
+      ],
+      "sample_ipv4": "60.205.130.58",
+      "direct_status": 301,
+      "observation": "Baiwang redirects to web.baiwang.com, which already loaded via the proxy."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,cebpubservice.com",
+      "sources": [
+        "https://www.cebpubservice.com/",
+        "https://bulletin.cebpubservice.com/",
+        "https://publicity.cebpubservice.com/"
+      ],
+      "sample_ipv4": "39.96.127.96",
+      "direct_status": 200,
+      "observation": "The national tendering portal links its announcements and bidder verification on this domain. Both also reproduced the proxy failure."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.pkulaw.com",
+      "sources": [
+        "https://www.pkulaw.com/"
+      ],
+      "sample_ipv4": "116.140.43.133",
+      "direct_status": 200,
+      "observation": "PKULaw database entry. The separate global.pkulaw.com service keeps its existing policy."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,zjks.com",
+      "sources": [
+        "https://www.zjks.com/"
+      ],
+      "sample_ipv4": "203.107.63.57",
+      "direct_status": 200,
+      "observation": "Zhejiang personnel examination portal. It links the gwy and zg registration hosts on this domain. Only the portal returned a usable page during review."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.zjzs.net",
+      "sources": [
+        "https://www.zjzs.net/"
+      ],
+      "sample_ipv4": "222.211.13.71",
+      "direct_status": 200,
+      "observation": "Zhejiang Education Examinations Authority homepage."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,cqvip.com",
+      "sources": [
+        "https://www.cqvip.com/"
+      ],
+      "sample_ipv4": "120.55.187.212",
+      "direct_status": 200,
+      "observation": "VIP journal and academic search portal. The site references qikan.cqvip.com and school.cqvip.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,pigai.org",
+      "sources": [
+        "https://www.pigai.org/"
+      ],
+      "sample_ipv4": "45.117.8.137",
+      "direct_status": 200,
+      "observation": "Pigai writing assessment site and its cdn.pigai.org assets."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,doc88.com",
+      "sources": [
+        "https://www.doc88.com/"
+      ],
+      "sample_ipv4": "220.181.1.182",
+      "direct_status": 200,
+      "observation": "Doc88 document reader with static.doc88.com and png.doc88.com assets."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,xueanquan.com",
+      "sources": [
+        "https://www.xueanquan.com/"
+      ],
+      "sample_ipv4": "36.25.251.240",
+      "direct_status": 200,
+      "observation": "School safety platform with regional sites such as beijing.xueanquan.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.seewo.com",
+      "sources": [
+        "https://www.seewo.com/"
+      ],
+      "sample_ipv4": "101.37.44.92",
+      "direct_status": 200,
+      "observation": "Seewo education products homepage."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,fenbi.com",
+      "sources": [
+        "https://www.fenbi.com/"
+      ],
+      "sample_ipv4": "116.170.82.130",
+      "direct_status": 200,
+      "observation": "Fenbi examination training and regional services including zhejiang.fenbi.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,med66.com",
+      "sources": [
+        "https://www.med66.com/"
+      ],
+      "sample_ipv4": "59.151.113.55",
+      "direct_status": 200,
+      "observation": "Medical examination training site and member.med66.com account service."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,jyeoo.com",
+      "sources": [
+        "https://www.jyeoo.com/"
+      ],
+      "sample_ipv4": "61.184.11.100",
+      "direct_status": 200,
+      "observation": "Jyeoo question bank with space.jyeoo.com and a.jyeoo.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.allinpay.com",
+      "sources": [
+        "https://www.allinpay.com/"
+      ],
+      "sample_ipv4": "123.6.42.148",
+      "direct_status": 200,
+      "observation": "Allinpay domestic homepage. The linked global.allinpay.com site is outside the rule."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.yeepay.com",
+      "sources": [
+        "https://www.yeepay.com/"
+      ],
+      "sample_ipv4": "8.147.223.51",
+      "direct_status": 200,
+      "observation": "YeePay domestic homepage. The linked global.yeepay.com site is outside the rule."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.lakala.com",
+      "sources": [
+        "https://www.lakala.com/"
+      ],
+      "sample_ipv4": "203.107.63.221",
+      "direct_status": 200,
+      "observation": "Lakala domestic homepage. The linked global.lakala.com site is outside the rule."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.fuiou.com",
+      "sources": [
+        "https://www.fuiou.com/"
+      ],
+      "sample_ipv4": "211.147.68.156",
+      "direct_status": 200,
+      "observation": "Fuiou Group homepage."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.baofu.com",
+      "sources": [
+        "https://www.baofu.com/"
+      ],
+      "sample_ipv4": "36.158.231.194",
+      "direct_status": 200,
+      "observation": "Baofu payment services homepage."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.99bill.com",
+      "sources": [
+        "https://www.99bill.com/"
+      ],
+      "sample_ipv4": "61.152.114.130",
+      "direct_status": 200,
+      "observation": "99Bill payment services homepage."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,zhongan.com",
+      "sources": [
+        "https://www.zhongan.com/"
+      ],
+      "sample_ipv4": "223.4.220.25",
+      "direct_status": 200,
+      "observation": "ZhongAn insurance site and service.zhongan.com customer service."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.e-chinalife.com",
+      "sources": [
+        "https://www.e-chinalife.com/"
+      ],
+      "sample_ipv4": "119.188.175.46",
+      "direct_status": 200,
+      "observation": "China Life Insurance homepage."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,newchinalife.com",
+      "sources": [
+        "https://www.newchinalife.com/"
+      ],
+      "sample_ipv4": "220.248.252.214",
+      "direct_status": 200,
+      "observation": "New China Life Insurance site and cs.newchinalife.com customer service."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.msxf.com",
+      "sources": [
+        "https://www.msxf.com/"
+      ],
+      "sample_ipv4": "222.178.181.182",
+      "direct_status": 200,
+      "observation": "MS Finance consumer services homepage."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.sinopecsales.com",
+      "sources": [
+        "https://www.sinopecsales.com/"
+      ],
+      "sample_ipv4": "203.107.40.124",
+      "direct_status": 200,
+      "observation": "Sinopec fuel card service portal."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.95155.com",
+      "sources": [
+        "https://www.95155.com/"
+      ],
+      "sample_ipv4": "49.232.253.71",
+      "direct_status": 200,
+      "observation": "Diesel card service portal linking card.95155.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.umetrip.com",
+      "sources": [
+        "https://www.umetrip.com/"
+      ],
+      "sample_ipv4": "223.70.194.127",
+      "direct_status": 200,
+      "observation": "Umetrip entry page forwards to www.umetrip.com.cn by HTML refresh. The destination already matches the .cn fallback."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.didichuxing.com",
+      "sources": [
+        "https://www.didichuxing.com/"
+      ],
+      "sample_ipv4": "123.207.209.133",
+      "direct_status": 200,
+      "observation": "DiDi Chinese homepage. Only this entry is included."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.huazhu.com",
+      "sources": [
+        "https://www.huazhu.com/"
+      ],
+      "sample_ipv4": "120.133.230.39",
+      "direct_status": 301,
+      "observation": "Huazhu redirects to www.hworld.com, which responded via the proxy and retains its existing policy."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,ky-express.com",
+      "sources": [
+        "https://www.ky-express.com/"
+      ],
+      "sample_ipv4": "111.230.187.133",
+      "direct_status": 200,
+      "observation": "KYE Express site with m.ky-express.com and api.ky-express.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.deppon.com",
+      "sources": [
+        "https://www.deppon.com/"
+      ],
+      "sample_ipv4": "119.3.116.115",
+      "direct_status": 200,
+      "observation": "Deppon parcel and freight services homepage."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,showstart.com",
+      "sources": [
+        "https://www.showstart.com/"
+      ],
+      "sample_ipv4": "43.144.253.136",
+      "direct_status": 200,
+      "observation": "ShowStart event listings, fb.showstart.com and img04.showstart.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.polytheatre.com",
+      "sources": [
+        "https://www.polytheatre.com/"
+      ],
+      "sample_ipv4": "180.153.81.10",
+      "direct_status": 200,
+      "observation": "Beijing Poly Theatre homepage. The English entry retains its existing policy."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.wandafilm.com",
+      "sources": [
+        "https://www.wandafilm.com/"
+      ],
+      "sample_ipv4": "101.71.71.104",
+      "direct_status": 302,
+      "observation": "Cinema site redirect to www.ruyifilm.com. Both ends failed via the proxy."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.ruyifilm.com",
+      "sources": [
+        "https://www.ruyifilm.com/"
+      ],
+      "sample_ipv4": "101.71.71.77",
+      "direct_status": 200,
+      "observation": "Ruyi Cinema site reached from www.wandafilm.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.feijipan.com",
+      "sources": [
+        "https://www.feijipan.com/"
+      ],
+      "sample_ipv4": "58.217.178.227",
+      "direct_status": 200,
+      "observation": "Feijipan cloud storage web application."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.123684.com",
+      "sources": [
+        "https://www.123684.com/"
+      ],
+      "sample_ipv4": "123.184.152.252",
+      "direct_status": 200,
+      "observation": "123pan share site loading statics.123pan.com. The bare domain failed certificate validation."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.123865.com",
+      "sources": [
+        "https://www.123865.com/"
+      ],
+      "sample_ipv4": "123.184.152.249",
+      "direct_status": 200,
+      "observation": "123pan share site loading statics.123pan.com. The bare domain failed certificate validation."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.123912.com",
+      "sources": [
+        "https://www.123912.com/"
+      ],
+      "sample_ipv4": "123.184.152.251",
+      "direct_status": 200,
+      "observation": "123pan share site loading statics.123pan.com. The bare domain failed certificate validation."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.123957.com",
+      "sources": [
+        "https://www.123957.com/"
+      ],
+      "sample_ipv4": "123.184.221.93",
+      "direct_status": 301,
+      "observation": "Redirect to www.123pan.com. A separate check of statics.123957.com failed over both paths, so the suffix stays excluded."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.zhibo8.cc",
+      "sources": [
+        "https://www.zhibo8.cc/"
+      ],
+      "sample_ipv4": "120.77.216.70",
+      "direct_status": 301,
+      "observation": "Legacy sports portal redirects to www.zhibo8.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,zhibo8.com",
+      "sources": [
+        "https://www.zhibo8.com/"
+      ],
+      "sample_ipv4": "114.55.173.105",
+      "direct_status": 200,
+      "observation": "Zhibo8 sports news and scores with news.zhibo8.com and m.zhibo8.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,qimao.com",
+      "sources": [
+        "https://www.qimao.com/"
+      ],
+      "sample_ipv4": "59.110.247.91",
+      "direct_status": 200,
+      "observation": "Qimao reader and zuozhe.qimao.com author site."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,gcores.com",
+      "sources": [
+        "https://gcores.com/"
+      ],
+      "sample_ipv4": "60.205.211.246",
+      "direct_status": 301,
+      "observation": "Redirect to www.gcores.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.gcores.com",
+      "sources": [
+        "https://www.gcores.com/"
+      ],
+      "sample_ipv4": "60.205.211.246",
+      "direct_status": 200,
+      "observation": "Gcores community. The image.gcores.com and alioss.gcores.com CDN answers were outside the reviewed CN ranges."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,gamekee.com",
+      "sources": [
+        "https://gamekee.com/"
+      ],
+      "sample_ipv4": "8.141.29.56",
+      "direct_status": 301,
+      "observation": "Redirect to www.gamekee.com."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,www.gamekee.com",
+      "sources": [
+        "https://www.gamekee.com/"
+      ],
+      "sample_ipv4": "8.141.29.56",
+      "direct_status": 200,
+      "observation": "GameKee game guides. The cdnstatic.gamekee.com CDN answer was outside the reviewed CN ranges."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,v3.gamekee.com",
+      "sources": [
+        "https://v3.gamekee.com/"
+      ],
+      "sample_ipv4": "39.96.97.122",
+      "direct_status": 200,
+      "observation": "GameKee wiki linked by the main site's web application."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,indienova.com",
+      "sources": [
+        "https://indienova.com/"
+      ],
+      "sample_ipv4": "39.97.168.217",
+      "direct_status": 200,
+      "observation": "Indienova community and dedicated assets.indienova.com and static.indienova.com hosts."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,iyingdi.com",
+      "sources": [
+        "https://www.iyingdi.com/"
+      ],
+      "sample_ipv4": "101.126.55.149",
+      "direct_status": 200,
+      "observation": "Yingdi gaming community with maps.iyingdi.com, mob.iyingdi.com and pic.iyingdi.com."
+    }
+  ]
+}
