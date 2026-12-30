@@ -40,6 +40,7 @@ ONLINEER_REVIEW = EVIDENCE / "onlineer-mainland-service-2026-11-04.json"
 MANJUU_REVIEW = EVIDENCE / "manjuu-mainland-game-service-2026-11-26.json"
 MAINLAND_SERVICE_HOSTS = EVIDENCE / "mainland-service-hosts-2026-12-13.json"
 MAINLAND_PROXY_FAILURES = EVIDENCE / "mainland-proxy-failures-2026-12-28.json"
+PIZZA_HUT_MAINLAND = EVIDENCE / "pizzahut-mainland-2026-12-30.json"
 ADS_TXT_EVIDENCE = EVIDENCE / "ads-txt-2026-09-19.json"
 GENERATED = ROOT / "generated" / "reversed-profile"
 PHASE_3_BEFORE = ROOT / "tests" / "fixtures" / "phase-3-before.json"
@@ -3120,7 +3121,7 @@ class MainlandEvidenceContractTests(unittest.TestCase):
         )
         # An exact host review must never authorize a suffix or another policy.
         reviewed_rules = set()
-        for review in (MAINLAND_SERVICE_HOSTS, MAINLAND_PROXY_FAILURES):
+        for review in (MAINLAND_SERVICE_HOSTS, MAINLAND_PROXY_FAILURES, PIZZA_HUT_MAINLAND):
             for record in json.loads(review.read_text(encoding="utf-8"))["records"]:
                 slug, rule = record["slug"], record["rule"]
                 self.assertTrue(record["sources"])
@@ -3501,6 +3502,34 @@ class LiteProductTests(unittest.TestCase):
                             {"slug": "china-web", "target": "🌏 国内网站", "rule": record["rule"]},
                         )
                         self.assertEqual(self.effective_action(verdict["target"]), "DIRECT")
+
+    def test_pizza_hut_mainland_ordering_and_location(self) -> None:
+        for product in PRODUCTS:
+            for host, rule in (
+                ("delivery.4008123123.com", "DOMAIN-SUFFIX,4008123123.com"),
+                ("www.4008123123.com", "DOMAIN-SUFFIX,4008123123.com"),
+                ("bs2.yumchina.com", "DOMAIN-SUFFIX,yumchina.com"),
+                ("membership-storage.yumchina.com", "DOMAIN-SUFFIX,yumchina.com"),
+                ("abplatform.yumchina.com", "DOMAIN-SUFFIX,yumchina.com"),
+                ("pcp-pic.hwwt8.com", "DOMAIN,pcp-pic.hwwt8.com"),
+                ("map.pizzahut.com.cn", "DOMAIN-SUFFIX,cn"),
+                ("appcommon.phdapp.cn", "DOMAIN-SUFFIX,cn"),
+                ("lbs6.map.qq.com", "DOMAIN-SUFFIX,qq.com"),
+            ):
+                with self.subTest(product=product, host=host):
+                    verdict = first_match(self.sources, product=product, domain=host)
+                    self.assertEqual(verdict["rule"], rule)
+                    self.assertEqual(verdict["target"], "🌏 国内网站")
+                    self.assertEqual(self.effective_action(verdict["target"]), "DIRECT")
+
+            for host in (
+                "www.pizzahut.com", "www.yum.com", "not4008123123.com",
+                "yumchina.com.example", "trackingprd.hwwt8.com", "other.pcp-pic.hwwt8.com",
+            ):
+                with self.subTest(product=product, host=host):
+                    self.assertEqual(
+                        first_match(self.sources, product=product, domain=host)["slug"], "final"
+                    )
 
     def test_mainland_community_and_service_boundaries(self) -> None:
         for product in PRODUCTS:
