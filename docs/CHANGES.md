@@ -2420,3 +2420,20 @@ invoicing, payments, insurance, travel, logistics, ticketing and storage.
 
 The corpus now has 10,307 file rules and 10,308 including FINAL. Group
 defaults, segment order, IP rules and the late `.cn` fallback are unchanged.
+
+## ER-100 — Route Pizza Hut China ordering
+
+**Date** 2026-12-30
+
+Two attempts to open the ordering page sent `delivery.4008123123.com` to
+MATCH. Two HTTPS probes through that proxy failed during TLS negotiation
+after about five seconds each. The [routing and DNS observations](evidence/pizzahut-mainland-2026-12-30.json)
+also identify three Yum China hosts and an image host on the same route.
+
+Both builds now send `4008123123.com`, `yumchina.com` and their subdomains,
+plus the exact host `pcp-pic.hwwt8.com`, to `🌏 国内网站` (default `DIRECT`).
+International brand sites, tracking hosts under `hwwt8.com` and shared
+CDNs keep their existing routes. Location recovered before this change.
+The existing `.cn` and `qq.com` rules already handled the two map hosts.
+
+The corpus now has 10,310 file rules and 10,311 including FINAL.
