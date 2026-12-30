@@ -1,5 +1,5 @@
 schema_version: 1
-reviewed_on: 2026-12-28
+reviewed_on: 2026-12-30
 purpose: Non-generating review queue for historical, uncertain, legacy, brand-defense, personal/community, or relocation evidence. Entries never change generated routing by themselves; phase_2_candidate records are historical labels, not current products.
 allowed_statuses:
 - observe
@@ -10,6 +10,20 @@ allowed_statuses:
 - candidate-move
 - accepted
 items:
+- id: pizzahut-mainland
+  status: accepted
+  scope: china-web
+  summary: Route Pizza Hut China ordering, Yum China services and the observed image host through the mainland website group.
+  evidence:
+  - docs/evidence/pizzahut-mainland-2026-12-30.json
+  - docs/CHANGES.md#er-100--route-pizza-hut-china-ordering
+  - sources/rules/china-web.list
+  first_observed: '2026-12-30'
+  last_verified: '2026-12-30'
+  phase_2_candidate: none
+  recommended_action: keep
+  current_product: standard
+  resolution: ER-100 adds two service suffixes and one exact image host. The existing .cn and qq.com rules cover the observed location requests.
 - id: mainland-proxy-failures
   status: accepted
   scope: china-web

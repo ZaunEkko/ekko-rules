@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-30",
+  "method": "Compared Pizza Hut China app routing during two ordering attempts with hostname-only first matches in both builds. HTTPS probes used public root paths without app data. AliDNS A records were checked against the APNIC CN allocations. Address samples are evidence only.",
+  "limits": "The proxy failed TLS twice for each listed host. The gateway still matched the proxy when an address was supplied explicitly, so these probes do not establish direct reachability or successful ordering. Location recovered before any rule change.",
+  "records": [
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,4008123123.com",
+      "sources": [
+        "https://delivery.4008123123.com/",
+        "https://www.4008123123.com/"
+      ],
+      "observation": "Both ordering attempts sent delivery.4008123123.com to MATCH. The delivery host resolved to 101.71.8.125 and the website to 139.196.46.78 and 47.103.214.149. The suffix covers the mainland ordering service."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN-SUFFIX,yumchina.com",
+      "sources": [
+        "https://bs2.yumchina.com/",
+        "https://membership-storage.yumchina.com/",
+        "https://abplatform.yumchina.com/"
+      ],
+      "observation": "These three Yum China hosts repeatedly took MATCH during app use. Sample addresses included 101.133.135.82, 36.248.30.88 and 106.14.1.5 respectively. The international yum.com and pizzahut.com domains remain separate."
+    },
+    {
+      "slug": "china-web",
+      "rule": "DOMAIN,pcp-pic.hwwt8.com",
+      "sources": ["https://pcp-pic.hwwt8.com/"],
+      "observation": "The app repeatedly used this image host alongside the membership requests. It resolved via sz-bsyum02-v4.volcgtm.com to 116.153.38.248 and 116.153.38.209. Only the observed image host is in scope. Tracking hosts and the shared CDN keep their policies."
+    }
+  ]
+}

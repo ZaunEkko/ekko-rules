@@ -9,6 +9,7 @@ payload:
 - DOMAIN,hs.wosms.cn
 - DOMAIN,id6.me
 - DOMAIN,mc.kurogame.com
+- DOMAIN,pcp-pic.hwwt8.com
 - DOMAIN,pns.kurogame.com
 - DOMAIN,qcloud.rtc.qq.com
 - DOMAIN,rh-canvas-files.xiaoyaoyou.com
@@ -193,6 +194,7 @@ payload:
 - DOMAIN-SUFFIX,3news.cn
 - DOMAIN-SUFFIX,3style.org.cn
 - DOMAIN-SUFFIX,40017.cn
+- DOMAIN-SUFFIX,4008123123.com
 - DOMAIN-SUFFIX,4366ga.com
 - DOMAIN-SUFFIX,4366uu.com
 - DOMAIN-SUFFIX,4399.cn
@@ -4076,6 +4078,7 @@ payload:
 - DOMAIN-SUFFIX,yuetingapp.com
 - DOMAIN-SUFFIX,yuketang.cn
 - DOMAIN-SUFFIX,yuloo.com
+- DOMAIN-SUFFIX,yumchina.com
 - DOMAIN-SUFFIX,yumi.com
 - DOMAIN-SUFFIX,yun.cn
 - DOMAIN-SUFFIX,yun300.cn
